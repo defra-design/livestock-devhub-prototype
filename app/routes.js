@@ -184,7 +184,7 @@ function renderAccountForm (res, creatingAccount, values = {}, errors = {}) {
     text
   }))
   res.status(errorList.length ? 400 : 200).render(creatingAccount ? 'create-account' : 'sign-in', {
-    username: values.username === undefined ? 'test1' : values.username,
+    username: values.username === undefined ? 'Developer1' : values.username,
     password: errorList.length ? '' : 'T35T1pssdw',
     errors,
     errorList
@@ -220,7 +220,7 @@ router.post('/sign-in', (req, res) => {
   if (Object.keys(errors).length) return renderAccountForm(res, false, values, errors)
 
   const account = req.session.data._prototypeAccount
-  const matchesTestAccount = values.username === 'test1' && values.password === 'T35T1pssdw'
+  const matchesTestAccount = values.username === 'Developer1' && values.password === 'T35T1pssdw'
   const matchesCreatedAccount = account && values.username === account.username &&
     timingSafeEqual(scryptSync(values.password, account.salt, 64), Buffer.from(account.passwordHash, 'hex'))
   if (!matchesTestAccount && !matchesCreatedAccount) {
@@ -228,7 +228,7 @@ router.post('/sign-in', (req, res) => {
   }
 
   req.session.data._prototypeUser = values.username
-  res.redirect('/connect-to-our-apis')
+  res.redirect('/my-applications')
 })
 
 router.post('/create-account', (req, res) => {
@@ -243,7 +243,7 @@ router.post('/create-account', (req, res) => {
     passwordHash: scryptSync(values.password, salt, 64).toString('hex')
   }
   req.session.data._prototypeUser = values.username
-  res.redirect('/connect-to-our-apis')
+  res.redirect('/my-applications')
 })
 
 router.post('/sign-out', (req, res) => {
