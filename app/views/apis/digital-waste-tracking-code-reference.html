@@ -1,0 +1,182 @@
+{% extends "layouts/main.html" %}
+
+{% set pageName = "Receipt API endpoint code reference" %}
+{% set navCurrent = "apis" %}
+{% set breadcrumbItems = [
+  { text: "Home", href: "/connect-to-our-apis" },
+  { text: "API documentation", href: "/apis" },
+  { text: "Digital Waste Tracking Receipt API", href: "/apis/digital-waste-tracking-receipt" },
+  { text: "Endpoint code reference" }
+] %}
+
+{% set endpoints = [
+  {
+    id: "create-receipt",
+    title: "Create a waste movement receipt",
+    method: "POST",
+    path: "/movements/receive",
+    examplePath: "/movements/receive",
+    description: "Submit a waste movement received at a site. A successful response includes a waste tracking ID and any validation warnings.",
+    bodyFile: "receipt.json",
+    successCode: "201 Created",
+    response: { wasteTrackingId: "25HRA0B2", validation: { warnings: [] } },
+    errors: "400, 401, 402"
+  },
+  {
+    id: "update-receipt",
+    title: "Update a waste movement receipt",
+    method: "PUT",
+    path: "/movements/{wasteTrackingId}/receive",
+    examplePath: "/movements/25HRA0B2/receive",
+    description: "Update an existing receipt using the waste tracking ID returned when it was created.",
+    bodyFile: "receipt.json",
+    successCode: "200 OK",
+    response: { validation: { warnings: [] } },
+    errors: "400, 401, 402, 404"
+  },
+  {
+    id: "production-approval-tests",
+    title: "Run production approval tests",
+    method: "POST",
+    path: "/production-approval-tests",
+    examplePath: "/production-approval-tests",
+    description: "Submit one or more production approval test scenarios for validation. This endpoint is only available in the external test environment.",
+    bodyFile: "pat-scenarios.json",
+    successCode: "200 OK",
+    response: { submissionId: "6a75b4bbe8624f6a79240d78", results: [{ scenarioId: "R01", wasteTrackingId: "25HRA0B2", status: "Pass", message: "" }, { scenarioId: "R02", wasteTrackingId: "25XYZ122", status: "Fail", message: "Expected more than 1 waste item for R02, found 1" }] },
+    errors: "400, 401"
+  },
+  {
+    id: "ewc-codes",
+    title: "Get European Waste Codes",
+    method: "GET",
+    path: "/reference-data/ewc-codes",
+    examplePath: "/reference-data/ewc-codes",
+    description: "Retrieve European Waste Codes and their classifications.",
+    successCode: "200 OK",
+    response: [{ code: "010101", isHazardous: false, entryTypeDesc: "Absolute non-hazardous", chapter: "Wastes resulting from exploration, mining, quarrying, and physical and chemical treatment of minerals", subChapter: "Wastes from mineral excavation", description: "Wastes from mineral metalliferous excavation" }],
+    errors: "401"
+  },
+  {
+    id: "hazardous-property-codes",
+    title: "Get hazardous property codes",
+    method: "GET",
+    path: "/reference-data/hazardous-property-codes",
+    examplePath: "/reference-data/hazardous-property-codes",
+    description: "Retrieve hazardous property codes and their descriptions.",
+    successCode: "200 OK",
+    response: [{ code: "HP_1", shortDesc: "Explosive", longDesc: "Waste that can cause dangerous chemical reactions, producing gas that can damage surroundings (e.g., pyrotechnic or self-reactive waste)." }],
+    errors: "401"
+  },
+  {
+    id: "disposal-or-recovery-codes",
+    title: "Get disposal or recovery codes",
+    method: "GET",
+    path: "/reference-data/disposal-or-recovery-codes",
+    examplePath: "/reference-data/disposal-or-recovery-codes",
+    description: "Retrieve disposal or recovery codes. Codes are case-sensitive.",
+    successCode: "200 OK",
+    response: [{ code: "R1", isNotRecoveryToFinalProduct: true, description: "Use principally as a fuel or other means to generate energy" }],
+    errors: "401"
+  },
+  {
+    id: "container-types",
+    title: "Get container types",
+    method: "GET",
+    path: "/reference-data/container-types",
+    examplePath: "/reference-data/container-types",
+    description: "Retrieve container type codes. Codes are case-sensitive.",
+    successCode: "200 OK",
+    response: [{ code: "BAG", description: "Bag / Sack (e.g. rubble bag, refuse sack)" }],
+    errors: "401"
+  },
+  {
+    id: "pop-names",
+    title: "Get persistent organic pollutant names",
+    method: "GET",
+    path: "/reference-data/pop-names",
+    examplePath: "/reference-data/pop-names",
+    description: "Retrieve persistent organic pollutant (POP) name codes.",
+    successCode: "200 OK",
+    response: [{ code: "END", chemicalName: "Endosulfan" }],
+    errors: "401"
+  }
+] %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <nav class="govuk-grid-column-one-third devhub-sidebar devhub-code-reference-nav" aria-label="Endpoint reference sections">
+    <ul class="govuk-list">
+      <li><a class="govuk-link devhub-sidebar__link" href="#before-you-start">Before you start</a></li>
+      <li><a class="govuk-link devhub-sidebar__link" href="#request-bodies">Request body examples</a></li>
+      {% for endpoint in endpoints %}
+        <li><a class="govuk-link devhub-sidebar__link" href="#{{ endpoint.id }}">{{ endpoint.title }}</a></li>
+      {% endfor %}
+    </ul>
+  </nav>
+  <div class="govuk-grid-column-two-thirds">
+    <span class="govuk-caption-xl">Digital Waste Tracking Receipt API</span>
+    <h1 class="govuk-heading-xl">Endpoint code reference</h1>
+    <p class="govuk-body-l">Examples for version 1.0 of the Receipt API.</p>
+
+    <h2 class="govuk-heading-l" id="before-you-start">Before you start</h2>
+    <p class="govuk-body">The examples use the external test environment. Set <code>ACCESS_TOKEN</code> to your OAuth bearer token before running them. Never share your token or commit it to source control.</p>
+    <p class="govuk-body">Replace example values with your own test data and use a test API code. See <a class="govuk-link" href="/apis/digital-waste-tracking-receipt/getting-started">getting started</a> for registration and credentials.</p>
+    <p class="govuk-body">The response examples are illustrative. Reference-data examples show one item, not the complete list. For full schemas, validation rules and response details, <a class="govuk-link" href="/public/waste-tracking-receipt-api.json">view the OpenAPI definition</a>.</p>
+
+    <h2 class="govuk-heading-l" id="request-bodies">Request body examples</h2>
+    <p class="govuk-body">For the create and update examples, save a receipt request as <code>receipt.json</code>. This example illustrates the required fields; use values appropriate for your waste movement and the API's validation rules.</p>
+    <pre class="devhub-code-example"><code>{
+  "apiCode": "ba6eb330-4f7f-11eb-a2fb-67c34e9ac07c",
+  "dateTimeReceived": "2025-09-15T12:12:28Z",
+  "wasteItems": [{
+    "ewcCodes": ["200108"],
+    "wasteDescription": "Food waste",
+    "physicalForm": "Solid",
+    "numberOfContainers": 2,
+    "typeOfContainers": "SKI",
+    "weight": { "metric": "Tonnes", "amount": 1, "isEstimate": true },
+    "containsPops": false,
+    "containsHazardous": false
+  }],
+  "carrier": {
+    "registrationNumber": "CBDL999",
+    "organisationName": "Example carrier",
+    "meansOfTransport": "Road"
+  },
+  "receiver": {
+    "siteName": "Example site",
+    "authorisationNumber": "EPR/DD2522BF"
+  },
+  "receipt": {
+    "address": { "fullAddress": "26a Oil Drum Lane, London, UK", "postcode": "W12 7ZL" }
+  }
+}</code></pre>
+    <p class="govuk-body">For the production approval test example, save the following as <code>pat-scenarios.json</code>. Use waste tracking IDs from your own test submissions.</p>
+    <pre class="devhub-code-example"><code>[
+  { "scenarioId": "R01", "wasteTrackingId": "25HRA0B2" },
+  { "scenarioId": "R02", "wasteTrackingId": "25XYZ122" }
+]</code></pre>
+
+    {% for endpoint in endpoints %}
+      <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+      <h2 class="govuk-heading-l" id="{{ endpoint.id }}">{{ endpoint.title }}</h2>
+      <p class="govuk-body"><strong class="govuk-tag govuk-tag--blue">{{ endpoint.method }}</strong> <code class="devhub-api-url">{{ endpoint.path }}</code></p>
+      <p class="govuk-body">{{ endpoint.description }}</p>
+      {% if endpoint.id == "production-approval-tests" %}
+        <p class="govuk-body">A 200 response means the request was processed, not that every scenario passed. Check the status and message for each result.</p>
+      {% endif %}
+      <h3 class="govuk-heading-m">Example request</h3>
+      <pre class="devhub-code-example"><code>curl --request {{ endpoint.method }} \
+  --url 'https://waste-tracking.integration.api.defra.gov.uk{{ endpoint.examplePath }}' \
+  --header "Authorization: Bearer $ACCESS_TOKEN"{% if endpoint.bodyFile %} \
+  --header 'Content-Type: application/json' \
+  --data-binary @{{ endpoint.bodyFile }}{% endif %}</code></pre>
+      <h3 class="govuk-heading-m">Example response: {{ endpoint.successCode }}</h3>
+      <pre class="devhub-code-example"><code>{{ endpoint.response | dump(2) }}</code></pre>
+      <p class="govuk-body">Other response codes: {{ endpoint.errors }}. See the <a class="govuk-link" href="/public/waste-tracking-receipt-api.json">OpenAPI definition</a> for details.</p>
+    {% endfor %}
+    <p class="govuk-body"><a class="govuk-link" href="/apis/digital-waste-tracking-receipt">Back to the Receipt API documentation</a></p>
+  </div>
+</div>
+{% endblock %}

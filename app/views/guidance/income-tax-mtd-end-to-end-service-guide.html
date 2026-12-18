@@ -1,0 +1,556 @@
+{% extends "layouts/main.html" %}
+
+{% set pageName = "Making Tax Digital for Income Tax end-to-end service guide" %}
+{% set navCurrent = "overview" %}
+{% set guidanceCurrent = "/documentation/income-tax-mtd-end-to-end-service-guide" %}
+{% set breadcrumbItems = [
+  { text: "Home", href: "/connect-to-our-apis" },
+  { text: "Getting started", href: "/getting-started" },
+  { text: "Making Tax Digital for Income Tax end-to-end service guide" }
+] %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <nav class="govuk-grid-column-one-third devhub-sidebar" aria-label="Developer guidance">
+    <ul class="govuk-list ">
+      {% set guidanceLinks = [
+        { href: "/getting-started", text: "Getting started" },
+        { href: "/documentation/application-naming", text: "Application naming guidelines" },
+        { href: "/documentation/api-statuses", text: "API statuses" },
+        { href: "/documentation/reference-guide", text: "Reference guide" },
+        { href: "/documentation/best-practices", text: "Development practices" },
+        { href: "/documentation/fraud-prevention", text: "Send fraud prevention data" },
+        { href: "/documentation/api-authentication", text: "Authorisation" },
+        { href: "/documentation/tutorials", text: "Tutorials" },
+        { href: "/documentation/testing", text: "Testing in the sandbox" },
+        { href: "/documentation/terms-of-use", text: "Terms of use" }
+      ] %}
+      {% for link in guidanceLinks %}
+        <li><a class="govuk-link devhub-sidebar__link" href="{{ link.href }}"{% if guidanceCurrent == link.href %} aria-current="page"{% endif %}>{{ link.text }}</a></li>
+      {% endfor %}
+    </ul>
+  </nav>
+  <div class="govuk-grid-column-two-thirds" id="top">
+   
+{% raw %}
+<hr>
+
+<h1 class="govuk-heading-l" id="making-tax-digital-for-income-tax-end-to-end-service-guide">Making Tax Digital for Income Tax end-to-end service guide</h1>
+
+<p class="govuk-body">Updated 15 September 2026 (see <a class="govuk-link" href="#document-changelog">changelog</a>)</p>
+
+<div class="govuk-warning-text warning-icon-fix">
+  <span class="govuk-warning-text__icon" aria-hidden="true">!</span>
+  <strong class="govuk-warning-text__text">
+    <span class="govuk-visually-hidden">Warning</span>
+    HMRC is no longer accepting production credential access requests for new 2026–27 quarterly update products, as the market window for these products has now closed.
+  </strong>
+</div>
+
+<p class="govuk-body">This service guide explains how you can integrate your software with the <a class="govuk-link" href="/apis">Making Tax Digital for Income Tax APIs</a>.</p>
+
+<h2 class="govuk-heading-m" id="overview">Overview</h2>
+
+<p class="govuk-body">This guidance explains how you can integrate your software with our APIs. It provides examples of how they fit into various end-to-end user journeys to enable individuals and their agents, where authorised, to meet their obligations after they have signed up to Making Tax Digital (MTD).</p>
+
+<p class="govuk-body">For more information about eligibility, sign-up and how customers will use MTD, refer to <span>Making Tax Digital for Income Tax step by step guidance (GOV.UK)</span>.</p>
+
+<p class="govuk-body">HMRC&rsquo;s vision for Making Tax Digital for Income Tax is to allow individuals to fulfil their income tax obligations entirely through compatible software whilst still being fully responsible for the data that is submitted. Customers will be able to:</p>
+
+<ul class="govuk-list govuk-list--bullet">
+<li>maintain a digital record of their tax affairs</li>
+<li>submit quarterly updates of income and expenditure</li>
+<li>make any tax allowances and adjustments</li>
+<li>claim for losses</li>
+<li>make any accounting adjustments as needed</li>
+<li>receive nudges and prompts from HMRC</li>
+<li>submit any other income sources</li>
+<li>submit a tax return </li>
+<li>make an amendment to a submitted tax return</li>
+</ul>
+
+<p class="govuk-body">HMRC will provide APIs to support submission of all personal data items under Self Assessment as set out above - that is, all the things individuals need to do to comply with their Income Tax obligations. This will create market demand for compatible software that enables users to finalise the entirety of their tax affairs.</p>
+
+<h2 class="govuk-heading-m" id="compatible-software">Compatible software</h2>
+
+<p class="govuk-body">Compatible software can mean either a single end-to-end piece of software or a set of compatible software products. To gain Production access to our APIs, software needs to meet the <span>minimum functionality standards</span>.</p>
+
+<p class="govuk-body">HMRC recognises that an all-in-one product will not be right for everyone, and some customers or agents may wish to use combinations of different pieces of software. For example, combining dedicated record keeping software with dedicated tax filing software. When a customer uses a combination of products, after they have entered a digital record into a compatible software product, they must follow the digital links requirements set out by HMRC in the Making Tax Digital for Income Tax regulations and guidance. For more information refer to <span>The Income Tax (Digital Obligations) Regulations 2026</span>.</p>
+
+<p class="govuk-body">Software Choices is a service designed to help users find compatible software for Making Tax Digital for Income Tax which meets their needs. For further information, refer to the <span>Software choices section</span>.</p>
+
+<h3 class="govuk-heading-s" id="bridging-software">Bridging software</h3>
+
+<p class="govuk-body">Some customers may wish to integrate their existing software solution for record keeping along with another product that can submit quarterly updates, submit an annual tax return and view tax liabilities. We refer to these products as &lsquo;bridging products&rsquo;.</p>
+
+<p class="govuk-body">Customers who choose to use bridging software must digitally link it to their record-keeping software. This will ensure that customers meet their obligations when they use multiple compatible software products which collectively meet the <span>minimum functionality standards</span> set out in this guide.</p>
+
+<p class="govuk-body">For more information about digitally linking to software, refer to <span>Use Making Tax Digital for Income Tax (GOV.UK)</span>.</p>
+
+<h3 class="govuk-heading-s" id="free-to-use-software">Free-to-use software</h3>
+
+<p class="govuk-body">The UK government is committed to ensuring the availability of free software products for small businesses with simple tax affairs that are mandated to use Making Tax Digital for Income Tax. HMRC strongly encourages all software providers to produce a free version of their software.</p>
+
+<p class="govuk-body">In addition to meeting the <span>minimum functionality standards</span> set out in this guide, we expect any free software product you provide to businesses with the simplest tax affairs to:</p>
+
+<ul class="govuk-list govuk-list--bullet">
+<li>have a reasonable level of guidance</li>
+<li>have help and support to users</li>
+<li>be free for the business to use to comply with their Making Tax Digital for Income Tax obligations for a full annual accounting period</li>
+</ul>
+
+<p class="govuk-body">There is no expectation that a free product will include VAT, Corporation Tax or PAYE functionality. HMRC would not require free software to link or integrate with an agent product. However, free software could be used in conjunction with wider compatible software products, if necessary.</p>
+
+<h2 class="govuk-heading-m" id="mapping-apis-to-self-assessment-tax-return-forms">Mapping APIs to Self Assessment tax return forms</h2>
+
+<p class="govuk-body">Parameters in some MTD APIs map to box numbers in <span>Self Assessment tax return forms (GOV.UK)</span>. You can download this mapping information as CSV files from <span>income-tax-mtd-changelog/mapping</span> (GitHub).</p>
+
+<h2 class="govuk-heading-m" id="navigating-our-documentation">Navigating our documentation</h2>
+
+<p class="govuk-body">The following table lists the documents for Making Tax Digital for Income Tax and outlines the content and intended readers of each document.</p>
+<p class="govuk-body"><div class="table-container">
+        <table class="govuk-table">
+          <tr class="govuk-table__row">
+<th class="govuk-table__header">Document</th>
+<th class="govuk-table__header">Summary</th>
+<th class="govuk-table__header">Content type</th>
+<th class="govuk-table__header">Intended readers</th>
+</tr><tr class="govuk-table__row">
+<td class="govuk-table__cell"><span>Roadmap</span></td>
+<td class="govuk-table__cell">Learn about upcoming changes to Making Tax Digital for Income Tax APIs.</td>
+<td class="govuk-table__cell">Functional</td>
+<td class="govuk-table__cell">Product managers<br><br>Business analysts</td>
+</tr><tr class="govuk-table__row">
+<td class="govuk-table__cell">End-to-end service guide (this document)</td>
+<td class="govuk-table__cell">Learn how you can integrate your compatible software with Making Tax Digital for Income Tax APIs.</td>
+<td class="govuk-table__cell">Functional</td>
+<td class="govuk-table__cell">Product managers<br><br>Business analysts<br><br>Software developers</td>
+</tr><tr class="govuk-table__row">
+<td class="govuk-table__cell">
+<a class="govuk-link" href="/apis">API landing pages</a> <br><br>Example:<br> <span>Business Details API</span>
+</td>
+<td class="govuk-table__cell">Learn about the high-level functionality of each API.</td>
+<td class="govuk-table__cell">Functional</td>
+<td class="govuk-table__cell">Product managers<br><br>Business analysts<br><br>Software developers</td>
+</tr><tr class="govuk-table__row">
+<td class="govuk-table__cell">API reference pages (accessible from API landing pages)<br><br>Example:<br> <span>Business Details API v1.0</span>
+</td>
+<td class="govuk-table__cell">Learn in detail about the request and response schemas, test data and error handling of each API.</td>
+<td class="govuk-table__cell">Technical</td>
+<td class="govuk-table__cell">Business analysts<br><br>Software developers</td>
+</tr>
+        </table>
+      </div><h2 class="govuk-heading-m" id="changelogs">Changelogs</h2></p>
+
+<h3 class="govuk-heading-s" id="api-changelog">API changelog</h3>
+
+<p class="govuk-body">The <span>API changelog</span> (GitHub) provides detailed and comprehensive information about API changes.</p>
+
+<h3 class="govuk-heading-s" id="document-changelog">Document changelog</h3>
+
+<p class="govuk-body">Below is a summary of updates to this service guide.</p>
+
+<h4 class="govuk-heading-s" id="15-september-2026">15 September 2026</h4>
+
+<p class="govuk-body">Add the following sections:</p>
+
+<ul class="govuk-list govuk-list--bullet">
+<li><span>Errors and corrections</span></li>
+<li><span>Retrieving appeal and standover information</span></li>
+<li><span>Tax refunded or set off</span></li>
+</ul>
+
+<h4 class="govuk-heading-s" id="7-august-2026">7 August 2026</h4>
+
+<p class="govuk-body">Make minor text updates to the following sections:</p>
+
+<ul class="govuk-list govuk-list--bullet">
+<li><span>How users authorise your software</span></li>
+<li><span>Who can sign up and how</span></li>
+<li><span>Additional information</span></li>
+<li><a class="govuk-link" href="/documentation/income-tax-mtd-end-to-end-service-guide#compatible-software">Compatible software</a></li>
+<li><span>Multiple agents</span></li>
+<li><span>Self-employed sole trader income</span></li>
+<li><span>Tasks outside MTD software</span> </li>
+</ul>
+
+<p class="govuk-body">Re-write references to &lsquo;final declaration&rsquo; throughout, in line with <span>updated terminology guidance</span></p>
+
+<h4 class="govuk-heading-s" id="15-june-2026">15 June 2026</h4>
+
+<p class="govuk-body">Add the following sections:</p>
+
+<ul class="govuk-list govuk-list--bullet">
+<li><span>Winter Fuel Payments</span></li>
+</ul>
+
+<p class="govuk-body">Update the following sections:</p>
+
+<ul class="govuk-list govuk-list--bullet">
+<li><span>Minimum Functionality Standards</span></li>
+<li><span>Process for being granted Production access</span></li>
+<li><span>Penalties for late payment and late submission</span></li>
+<li><span>Basis period reform: Capture Period of Account</span></li>
+</ul>
+
+<h4 class="govuk-heading-s" id="23-march-2026">23 March 2026</h4>
+
+<p class="govuk-body">Add the following sections:</p>
+
+<ul class="govuk-list govuk-list--bullet">
+<li><span>Partnership income</span></li>
+</ul>
+
+<p class="govuk-body">Update guidance on <span>How to treat a loss</span></p>
+
+<h4 class="govuk-heading-s" id="15-december-2025">15 December 2025</h4>
+
+<p class="govuk-body">Add the following sections:</p>
+
+<ul class="govuk-list govuk-list--bullet">
+<li><span>Members of parliament income</span></li>
+<li><span>Non-aligned taxpayers</span></li>
+</ul>
+
+<p class="govuk-body">Update &lsquo;Non digital&rsquo; to <span>&lsquo;Digitally exempt&rsquo;</span></p>
+
+<h4 class="govuk-heading-s" id="11-november-2025">11 November 2025</h4>
+
+<p class="govuk-body">Update guidance for <span>Capital Gains Tax</span></p>
+
+<h4 class="govuk-heading-s" id="16-september-2025">16 September 2025</h4>
+
+<p class="govuk-body">Add the following sections:</p>
+
+<ul class="govuk-list govuk-list--bullet">
+<li><span>Student Loan Benefit in Kind</span></li>
+<li><span>Late Accounting Date Rule</span> </li>
+</ul>
+
+<h4 class="govuk-heading-s" id="23-june-2025">23 June 2025</h4>
+
+<p class="govuk-body">Add the following sections:</p>
+
+<ul class="govuk-list govuk-list--bullet">
+<li><span>Basis Period of Reform: Capture Period of Account</span></li>
+<li><span>High Income Child Benefit Charge</span></li>
+<li><span>Capture and Change Accounting Method</span></li>
+<li><span>Correcting income source data</span></li>
+<li><span>Additional dividend and directorship data</span></li>
+</ul>
+
+<h4 class="govuk-heading-s" id="26-march-2025">26 March 2025</h4>
+
+<p class="govuk-body">Update <span>Minimum functionality standards</span></p>
+
+<h4 class="govuk-heading-s" id="24-march-2025">24 March 2025</h4>
+
+<p class="govuk-body">Update <span>Amendments after submitting a tax return</span></p>
+
+<h4 class="govuk-heading-s" id="17-december-2024">17 December 2024</h4>
+
+<ul class="govuk-list govuk-list--bullet">
+<li>Add new <span>How to submit and view in-year updates after tax year 2025</span> section</li>
+<li>Remove references to HMRC Online Services section of the roadmap</li>
+</ul>
+
+<h4 class="govuk-heading-s" id="24-october-2024">24 October 2024</h4>
+
+<ul class="govuk-list govuk-list--bullet">
+<li>Add new <span>End-to-end customer journey</span> section</li>
+</ul>
+
+<h4 class="govuk-heading-s" id="21-october-2024">21 October 2024</h4>
+
+<ul class="govuk-list govuk-list--bullet">
+<li>Add link in <span>HMRC online services</span> section to the <span>online services information in the roadmap</span></li>
+<li>Update Obligations API guidance in <span>Cumulative updates</span> section</li>
+<li>Add advice on multiple agents making BSAS adjustments to <span>Submit accounting adjustments</span></li>
+</ul>
+
+<h4 class="govuk-heading-s" id="10-october-2024">10 October 2024</h4>
+
+<ul class="govuk-list govuk-list--bullet">
+<li>Add <span>Multiple agents</span> guidance</li>
+</ul>
+
+<h4 class="govuk-heading-s" id="8-october-2024">8 October 2024</h4>
+
+<ul class="govuk-list govuk-list--bullet">
+<li>Update <span>Submit accounting adjustments</span> section in &lsquo;Making updates at the end of a tax year&rsquo; to explain when BSAS adjustments become invalid </li>
+</ul>
+
+<h4 class="govuk-heading-s" id="25-september-2024">25 September 2024</h4>
+
+<p class="govuk-body">Minor fixes to remove typos and inconsistent capitalisation</p>
+
+<h4 class="govuk-heading-s" id="17-september-2024">17 September 2024</h4>
+
+<ul class="govuk-list govuk-list--bullet">
+<li>Update <span>HMRC online services</span> section in &lsquo;Tasks outside MTD software&rsquo; to reflect new releases</li>
+<li>Add <span>Cumulative updates</span> guidance to &lsquo;Making updates during the tax year&rsquo;</li>
+</ul>
+
+<h4 class="govuk-heading-s" id="2-september-2024">2 September 2024</h4>
+
+<ul class="govuk-list govuk-list--bullet">
+<li>Add <span>Changing the amount of payments on account</span> section to &lsquo;Tasks outside MTD software&rsquo;</li>
+</ul>
+
+<h4 class="govuk-heading-s" id="5-august-2024">5 August 2024</h4>
+
+<ul class="govuk-list govuk-list--bullet">
+<li>Update service name to &lsquo;Making Tax Digital for Income Tax&rsquo; throughout</li>
+</ul>
+
+<h4 class="govuk-heading-s" id="1-august-2024">1 August 2024</h4>
+
+<ul class="govuk-list govuk-list--bullet">
+<li>Update <span>Penalties and appeals</span> section</li>
+</ul>
+
+<h4 class="govuk-heading-s" id="19-july-2024">19 July 2024</h4>
+
+<ul class="govuk-list govuk-list--bullet">
+<li>Update service guide to use current MTD terminology where applicable</li>
+<li>Add details of in-year or end-of-year reporting for <span>Additional information</span> items</li>
+<li>Revise <span>Making a payment</span> and remove &lsquo;Pay or get a repayment&rsquo; section</li>
+<li>Update links to the deprecated Individuals Income Received API to point to the equivalent new endpoints</li>
+</ul>
+
+<h4 class="govuk-heading-s" id="16-july-2024">16 July 2024</h4>
+
+<ul class="govuk-list govuk-list--bullet">
+<li>Update annual turnover threshold for submitting consolidated expenses in <span>Submit quarterly update</span> (from £85,000 to £90,000)</li>
+<li>Update response time details and GOV.UK link in <span>Supporting customers in MTD</span></li>
+<li>Remove mentions of end-of-period statements (EOPS)</li>
+</ul>
+
+<h4 class="govuk-heading-s" id="5-july-2024">5 July 2024</h4>
+
+<ul class="govuk-list govuk-list--bullet">
+<li>Add <span>MTD terminology (style guide)</span> section</li>
+<li>Update <span>API status</span> table with note about fully deprecated APIs</li>
+</ul>
+
+<h4 class="govuk-heading-s" id="20-june-2024">20 June 2024</h4>
+
+<ul class="govuk-list govuk-list--bullet">
+<li>Revise Overview and Software provider sections</li>
+<li>Revise Minimum functionality standards section</li>
+<li>Revise Getting Production Approval section</li>
+<li>Retitle Stateful and dynamic testing section to &lsquo;Sandbox testing&rsquo;</li>
+<li>Update HMRC Assist section</li>
+</ul>
+
+<h4 class="govuk-heading-s" id="11-june-2024">11 June 2024</h4>
+
+<ul class="govuk-list govuk-list--bullet">
+<li>Add section Navigating Income Tax (Making Tax Digital) API documentation</li>
+</ul>
+
+<h4 class="govuk-heading-s" id="28-may-2024">28 May 2024</h4>
+
+<ul class="govuk-list govuk-list--bullet">
+<li>Update API endpoint links within this document to point to latest available versions</li>
+<li>Update Penalties and appeals section with latest information about Penalty Reform for ITSA</li>
+<li>Update HMRC Assist section introduction</li>
+</ul>
+
+<h4 class="govuk-heading-s" id="30-april-2024">30 April 2024</h4>
+
+<ul class="govuk-list govuk-list--bullet">
+<li>Implement revised document structure (no content has been removed)</li>
+</ul>
+
+<h4 class="govuk-heading-s" id="23-april-2024">23 April 2024</h4>
+
+<ul class="govuk-list govuk-list--bullet">
+<li>Update user research contact email address</li>
+</ul>
+
+<h4 class="govuk-heading-s" id="16-april-2024">16 April 2024</h4>
+
+<ul class="govuk-list govuk-list--bullet">
+<li>Add section Stateful and dynamic testing, which includes an example user journey to:
+
+<ul class="govuk-list govuk-list--bullet">
+<li>make a Self-Employment or Property Business submission</li>
+<li>request a Business Source Adjustable Summary</li>
+</ul></li>
+<li>Add section Mapping APIs to Self Assessment tax return forms</li>
+<li>Update Business and property income section:
+
+<ul class="govuk-list govuk-list--bullet">
+<li>remove sentence from section Submit quarterly update about error if £85,000 limit is exceeded</li>
+<li>remove flow chart from section Submit accounting adjustments</li>
+</ul></li>
+<li>Update Additional information section:
+
+<ul class="govuk-list govuk-list--bullet">
+<li>update section introduction with new content about breakup of Individuals Income Received API</li>
+<li>update API endpoint links to point to new APIs that replace Individuals Income Received API</li>
+</ul></li>
+</ul>
+
+<h4 class="govuk-heading-s" id="18-march-2024">18 March 2024</h4>
+
+<ul class="govuk-list govuk-list--bullet">
+<li>Update Business and property income section:
+
+<ul class="govuk-list govuk-list--bullet">
+<li>add new section Change to calendar quarters</li>
+<li>add new content to section Submit quarterly update</li>
+</ul></li>
+<li>Update Tax return section:
+
+<ul class="govuk-list govuk-list--bullet">
+<li>remove all references to &lsquo;crystallisation&rsquo;</li>
+<li>remove sections Calculations that produce errors and Calculations that are free from errors, which are now in section Tax calculations</li>
+<li>change &lsquo;calcuationId&rsquo; to &lsquo;Calculation ID&rsquo; and &lsquo;finalDeclaraton&rsquo; to &lsquo;Final Declaration&rsquo;</li>
+<li>update tax account links in section Pay or get a repayment</li>
+</ul></li>
+<li>Update HMRC online services section:
+
+<ul class="govuk-list govuk-list--bullet">
+<li>update status of &lsquo;Elect for calendar quarterly periods&rsquo; task</li>
+<li>add new table column that explains choice of service (HMRC online services or software or both) used to make each functionality available</li>
+</ul></li>
+<li>Update Using tax codes to collect tax due section (formerly Coding Out):
+
+<ul class="govuk-list govuk-list--bullet">
+<li>retitle section</li>
+<li>rewrite section</li>
+<li>add content about opting out</li>
+</ul></li>
+</ul>
+
+<h4 class="govuk-heading-s" id="31-january-2024">31 January 2024</h4>
+
+<ul class="govuk-list govuk-list--bullet">
+<li>Update Deprecating APIs section with details about new deprecation headers</li>
+<li><p class="govuk-body">Update the following section of Business and property income section:</p>
+
+<ul class="govuk-list govuk-list--bullet">
+<li>Tax calculations (formerly Retrieve a tax calculation)</li>
+</ul></li>
+<li><p class="govuk-body">Update the following sections of Additional information section (formerly Additional Income):</p>
+
+<ul class="govuk-list govuk-list--bullet">
+<li>New section introduction for Additional Information (remove Submit information about personal income)</li>
+<li>Employments (move some content to new section Employment Expenses)</li>
+<li>Dividends Income</li>
+<li>Pensions Income</li>
+<li>Other Income</li>
+<li>Savings Income</li>
+<li>Savings Accounts</li>
+<li>Disclosures</li>
+<li>Individual Charges (formerly Pension Charges)</li>
+<li>Individual Reliefs</li>
+<li>Other Deductions</li>
+<li>Employment Expenses (formerly Individual Expenses Other)</li>
+<li>Non-PAYE Income</li>
+<li>State Benefits</li>
+<li>Providing information about how to treat a loss</li>
+</ul></li>
+</ul>
+
+<h4 class="govuk-heading-s" id="24-january-2024">24 January 2024</h4>
+
+<ul class="govuk-list govuk-list--bullet">
+<li><p class="govuk-body">Update the following sections of Business and property income section:</p>
+
+<ul class="govuk-list govuk-list--bullet">
+<li>Retrieving obligations</li>
+<li>Submit quarterly updates for self-employment and property businesses</li>
+<li>Submit annual updates for self-employment and property businesses</li>
+<li>Submit accounting adjustments</li>
+<li>Construction Industry Scheme</li>
+<li>Finalise business income End of Period Statement (EOPS)</li>
+<li>Tax calculations (formerly &lsquo;Retrieve a tax calculation&rsquo;)</li>
+</ul></li>
+<li><p class="govuk-body">Move the content of the following sections to other sections in Business and Property Income section:</p>
+
+<ul class="govuk-list govuk-list--bullet">
+<li> Business Income Source Summary</li>
+<li> View previously submitted updates</li>
+<li> Making changes to previously submitted data</li>
+<li> Multiple businesses</li>
+</ul></li>
+<li><p class="govuk-body">Update the HMRC online services section as follows:</p>
+
+<ul class="govuk-list govuk-list--bullet">
+<li>update status of 2 tasks</li>
+<li>move Opting out of MTD section into HMRC online services section</li>
+</ul></li>
+<li><p class="govuk-body">Update the following sections of Additional information section:</p>
+
+<ul class="govuk-list govuk-list--bullet">
+<li>Foreign Income</li>
+<li>Insurance Policies Income</li>
+<li>Capital Gains Tax</li>
+<li>Marriage Allowance</li>
+</ul></li>
+</ul>
+
+<h4 class="govuk-heading-s" id="13-december-2023">13 December 2023</h4>
+
+<ul class="govuk-list govuk-list--bullet">
+<li>Update Additional information / Employments section with off-payroll working details</li>
+<li>Update Customer support mode section</li>
+<li>Update Using tax codes to collect tax due section (formerly Coding Out)</li>
+<li>Update UR contact email address</li>
+</ul>
+
+<h4 class="govuk-heading-s" id="15-november-2023">15 November 2023</h4>
+
+<ul class="govuk-list govuk-list--bullet">
+<li>Update content and diagram in Payments and liabilities section</li>
+<li>Remove crystallisation endpoint content from Final declaration section</li>
+</ul>
+
+<h4 class="govuk-heading-s" id="2-november-2023">2 November 2023</h4>
+
+<ul class="govuk-list govuk-list--bullet">
+<li>Add new Customer status section describing business purpose of the new Self Assessment Individual Details API</li>
+<li>Update Construction Industry Scheme section and move it into Business and Property Income section</li>
+<li>Update Software choices section</li>
+<li>Update APIs in Minimum functionality standards section</li>
+<li>Remove duplicate Finalise business income End of Period Statement (EOPS) section</li>
+</ul>
+
+<h4 class="govuk-heading-s" id="4-october-2023">4 October 2023</h4>
+
+<ul class="govuk-list govuk-list--bullet">
+<li>Update content for HMRC online services section</li>
+<li>Update content for Opting out of MTD section</li>
+<li>Update content for HMRC Assist section</li>
+</ul>
+
+<h4 class="govuk-heading-s" id="20-september-2023">20 September 2023</h4>
+
+<ul class="govuk-list govuk-list--bullet">
+<li>Update content for Penalties and appeals section</li>
+<li>Update content for Final declaration section</li>
+<li>Update content for Production approvals process section</li>
+<li>Update content for Software choices section</li>
+<li>Update content for Bridging software section</li>
+<li>Remove Business Validation Rules section</li>
+</ul>
+
+<h4 class="govuk-heading-s" id="27-june-2023">27 June 2023</h4>
+
+<ul class="govuk-list govuk-list--bullet">
+<li>Add API lifecycle &amp; deprecation section, remove some duplicated content</li>
+</ul>
+
+<h4 class="govuk-heading-s" id="14-june-2023">14 June 2023</h4>
+
+<ul class="govuk-list govuk-list--bullet">
+<li>Update API and endpoint links</li>
+</ul>
+{% endraw %}
+    <p class="govuk-body"><a class="govuk-link" href="/support">Is this page not working properly?</a></p>
+  </div>
+</div>
+{% endblock %}

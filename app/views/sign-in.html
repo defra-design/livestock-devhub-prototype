@@ -1,0 +1,49 @@
+{% extends "layouts/main.html" %}
+
+{% from "govuk/components/input/macro.njk" import govukInput %}
+{% from "govuk/components/password-input/macro.njk" import govukPasswordInput %}
+{% from "govuk/components/error-summary/macro.njk" import govukErrorSummary %}
+
+{% set pageName = ("Error: " if errorList.length else "") + "Sign in" %}
+{% set navCurrent = "account" %}
+{% set breadcrumbItems = [
+  { text: "Home", href: "/connect-to-our-apis" },
+  { text: "My account", href: "/my-account" },
+  { text: "Sign in" }
+] %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    {% if errorList.length %}
+      {{ govukErrorSummary({ titleText: "There is a problem", errorList: errorList }) }}
+    {% endif %}
+
+    <h1 class="govuk-heading-xl">Sign in</h1>
+    <p class="govuk-body">This is a prototype. Do not enter real credentials. Accounts are only available in this browser session.</p>
+
+    <form method="post" action="/sign-in" novalidate>
+      {{ govukInput({
+        label: { text: "Username" },
+        id: "username",
+        name: "_username",
+        value: username,
+        autocomplete: "username",
+        spellcheck: false,
+        errorMessage: { text: errors.username } if errors.username
+      }) }}
+
+      {{ govukPasswordInput({
+        label: { text: "Password" },
+        id: "password",
+        name: "_password",
+        value: password,
+        autocomplete: "current-password",
+        errorMessage: { text: errors.password } if errors.password
+      }) }}
+
+      <button class="govuk-button" data-module="govuk-button" type="submit">Sign in</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

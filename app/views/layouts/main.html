@@ -1,0 +1,49 @@
+{#
+For guidance on how to use layouts see:
+https://prototype-kit.service.gov.uk/how-to-use-layouts/
+#}
+
+{% extends "govuk-prototype-kit/layouts/govuk-branded.njk" %}
+
+{% from "govuk/components/header/macro.njk" import govukHeader %}
+{% from "govuk/components/service-navigation/macro.njk" import govukServiceNavigation %}
+{% from "govuk/components/phase-banner/macro.njk" import govukPhaseBanner %}
+{% from "govuk/components/breadcrumbs/macro.njk" import govukBreadcrumbs %}
+
+{% block govukHeader %}
+  {{ govukHeader({ homepageUrl: "/" }) }}
+{% endblock %}
+
+{% block govukServiceNavigation %}
+  {% set navigation = [
+    { href: "/getting-started", text: "Getting started", current: navCurrent == "overview" },
+    { href: "/apis", text: "API catalogue", current: navCurrent == "apis" },
+    { href: "/support", text: "Support", current: navCurrent == "support" }
+  ] %}
+  {% if data._prototypeUser %}
+    {% set navigation = navigation.concat([
+      { href: "/my-applications", text: "Applications", current: navCurrent == "applications" }
+    ]) %}
+  {% endif %}
+  {% set navigation = navigation.concat([
+    { href: "/my-account", text: "Account", current: navCurrent == "account" }
+  ]) %}
+  {{ govukServiceNavigation({
+    serviceName: serviceName,
+    serviceUrl: "/connect-to-our-apis",
+    navigation: navigation
+  }) }}
+{% endblock %}
+
+{% block headerEnd %}
+  {{ govukPhaseBanner({
+    tag: { text: "Discovery" },
+    html: 'This is a prototype not a real application.'
+  }) }}
+{% endblock %}
+
+{% block beforeContent %}
+  {% if breadcrumbItems %}
+    {{ govukBreadcrumbs({ items: breadcrumbItems }) }}
+  {% endif %}
+{% endblock %}

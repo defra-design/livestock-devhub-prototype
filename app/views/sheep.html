@@ -1,0 +1,29 @@
+{% extends "layouts/main.html" %}
+
+{% set pageName = "Sheep" %}
+{% set navCurrent = "sheep" %}
+{% set breadcrumbItems = [
+  { text: "Home", href: "/connect-to-our-apis" },
+  { text: "Sheep" }
+] %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-xl">Sheep</h1>
+    <p class="govuk-body-l">Technical guidance for integrating your software with services for sheep movements.</p>
+
+    <h2 class="govuk-heading-m"><a class="govuk-link" href="/sheep/cla/movements">Movements</a></h2>
+    <p class="govuk-body">Learn how to record and manage sheep movements between livestock holdings using the CLA API.</p>
+
+    <h2 class="govuk-heading-m"><a class="govuk-link" href="/sheep/cla/movements/glossary">Movements glossary</a></h2>
+    <p class="govuk-body">Definitions for identifiers and other terms used in the CLA movement interfaces.</p>
+
+    <h2 class="govuk-heading-m"><a class="govuk-link" href="/documentation/api-authentication">Authentication</a></h2>
+    <p class="govuk-body">An overview of user authentication and access tokens for LIS APIs.</p>
+
+    <h2 class="govuk-heading-m"><a class="govuk-link" href="/sheep/cla/b2c-tokens">B2C tokens</a></h2>
+    <p class="govuk-body">Learn about access, ID and refresh tokens used by the Livestock identity platform.</p>
+  </div>
+</div>
+{% endblock %}

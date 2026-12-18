@@ -1,0 +1,207 @@
+{% extends "layouts/main.html" %}
+
+{% set pageName = "CLA API" %}
+{% set navCurrent = "apis" %}
+{% set breadcrumbItems = [
+  { text: "Home", href: "/connect-to-our-apis" },
+  { text: "API documentation", href: "/apis" },
+  { text: "Common Livestock Application API" }
+] %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <nav class="govuk-grid-column-one-third devhub-sidebar" aria-label="API page sections">
+    <ul class="govuk-list ">
+      <li><a class="govuk-link devhub-sidebar__link" href="#overview">Overview</a></li>
+      <li><a class="govuk-link devhub-sidebar__link" href="#openapi">OpenAPI</a></li>
+      <li><a class="govuk-link devhub-sidebar__link" href="#endpoints">Endpoints</a></li>
+      <li><a class="govuk-link devhub-sidebar__link" href="#request-tracking">Request tracking</a></li>
+      <li><a class="govuk-link devhub-sidebar__link" href="#response-codes">Response codes</a></li>
+      <li><a class="govuk-link devhub-sidebar__link" href="#request-limits">Request limits</a></li>
+      <li><a class="govuk-link devhub-sidebar__link" href="#large-result-sets">Large result sets</a></li>
+      <li><a class="govuk-link devhub-sidebar__link" href="#filtering">Filtering and URL encoding</a></li>
+      <li><a class="govuk-link devhub-sidebar__link" href="#standing-data">Standing data</a></li>
+      <li><a class="govuk-link devhub-sidebar__link" href="#related-guidance">Related guidance</a></li>
+    </ul>
+  </nav>
+  <div class="govuk-grid-column-two-thirds">
+    <span class="govuk-caption-xl">Livestock API</span>
+    <h1 class="govuk-heading-xl">Common Livestock Application (CLA) API</h1>
+    <p class="govuk-body-l">Submit, view, change and confirm electronic livestock movements using the Common Livestock Application (CLA).</p>
+    <p class="govuk-body">
+      <strong class="govuk-tag govuk-tag--blue">REST API</strong>
+      <strong class="govuk-tag govuk-tag--green">User-restricted</strong>
+    </p>
+
+    <h2 class="govuk-heading-l" id="overview">Overview</h2>
+    <p class="govuk-body">The Common Livestock Application (CLA) API lets livestock holders submit, view, modify and confirm livestock movements electronically. Access is restricted to registered users.</p>
+    <p class="govuk-body">The current live version is 1.0. Backwards-compatible changes are made where possible. If a change is not backwards compatible, a new endpoint may be introduced and deprecated endpoints identified.</p>
+    <dl class="govuk-summary-list govuk-!-margin-bottom-8">
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Version</dt>
+        <dd class="govuk-summary-list__value">1.0</dd>
+      </div>
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Access</dt>
+        <dd class="govuk-summary-list__value">User-restricted</dd>
+      </div>
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Lifecycle stage</dt>
+        <dd class="govuk-summary-list__value">Live</dd>
+      </div>
+    </dl>
+
+    <h2 class="govuk-heading-l" id="openapi">OpenAPI</h2>
+    <p class="govuk-body">Use the OpenAPI definition to inspect the full request and response schemas or generate a client library.</p>
+    <p class="govuk-body"><a class="govuk-link" href="/public/cla-public-api-definition.json">View the CLA API OpenAPI file (JSON)</a></p>
+    <p class="govuk-body"><a class="govuk-link" href="/public/cla-public-api-definition.yaml" download>Download the CLA API OpenAPI file (YAML)</a></p>
+    <p class="govuk-body">You can open the definition in <a class="govuk-link" href="https://editor.swagger.io/" rel="noreferrer">Swagger Editor</a>.</p>
+
+    <h2 class="govuk-heading-l" id="endpoints">Endpoints</h2>
+    <p class="govuk-body">These are endpoint paths listed in the API documentation. Use the OpenAPI file for their request details, parameters and response schemas.</p>
+    <div class="govuk-table__container">
+      <table class="govuk-table">
+        <caption class="govuk-table__caption govuk-table__caption--m">Available endpoints</caption>
+        <thead class="govuk-table__head">
+          <tr class="govuk-table__row">
+            <th class="govuk-table__header" scope="col">Method</th>
+            <th class="govuk-table__header" scope="col">Endpoint</th>
+          </tr>
+        </thead>
+        <tbody class="govuk-table__body">
+          <tr class="govuk-table__row">
+            <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--blue">GET</strong></td>
+            <td class="govuk-table__cell"><code>/v1/TransferRequests</code></td>
+          </tr>
+          <tr class="govuk-table__row">
+            <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--blue">POST</strong></td>
+            <td class="govuk-table__cell"><code>/v1/TransferRequests</code></td>
+          </tr>
+          <tr class="govuk-table__row">
+            <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--blue">GET</strong></td>
+            <td class="govuk-table__cell"><code>/v1/TransferRequests({requestId})</code></td>
+          </tr>
+          <tr class="govuk-table__row">
+            <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--blue">GET</strong></td>
+            <td class="govuk-table__cell"><code>/v1/CorrectTransferRequests</code></td>
+          </tr>
+          <tr class="govuk-table__row">
+            <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--blue">POST</strong></td>
+            <td class="govuk-table__cell"><code>/v1/CorrectTransferRequests</code></td>
+          </tr>
+          <tr class="govuk-table__row">
+            <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--blue">GET</strong></td>
+            <td class="govuk-table__cell"><code>/v1/CorrectTransferRequests({requestId})</code></td>
+          </tr>
+          <tr class="govuk-table__row">
+            <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--blue">POST</strong></td>
+            <td class="govuk-table__cell"><code>/v1/Holdings/ValidHoldings</code></td>
+          </tr>
+          <tr class="govuk-table__row">
+            <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--blue">GET</strong></td>
+            <td class="govuk-table__cell"><code>/v1/HoldingMovementForReviews(species='{species}',holding='{holding}')</code></td>
+          </tr>
+          <tr class="govuk-table__row">
+            <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--blue">GET</strong></td>
+            <td class="govuk-table__cell"><code>/v1/ReviewHoldingMovementRequests</code></td>
+          </tr>
+          <tr class="govuk-table__row">
+            <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--blue">POST</strong></td>
+            <td class="govuk-table__cell"><code>/v1/ReviewHoldingMovementRequests</code></td>
+          </tr>
+          <tr class="govuk-table__row">
+            <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--blue">GET</strong></td>
+            <td class="govuk-table__cell"><code>/v1/ReviewHoldingMovementRequests({requestId})</code></td>
+          </tr>
+          <tr class="govuk-table__row">
+            <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--blue">GET</strong></td>
+            <td class="govuk-table__cell"><code>/v1/UndoRequests</code></td>
+          </tr>
+          <tr class="govuk-table__row">
+            <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--blue">POST</strong></td>
+            <td class="govuk-table__cell"><code>/v1/UndoRequests</code></td>
+          </tr>
+          <tr class="govuk-table__row">
+            <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--blue">GET</strong></td>
+            <td class="govuk-table__cell"><code>/v1/UndoRequests({requestId})</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="govuk-heading-l" id="request-tracking">Request tracking</h2>
+    <p class="govuk-body">A request can include an <code>X-Correlation-ID</code> HTTP header to identify it across the system. If you do not provide one, the system assigns an identifier. The response includes the correlation ID.</p>
+    <p class="govuk-body">Request payloads can also include a client-generated <code>trackingId</code> of up to 36 characters. Unlike the correlation ID, a tracking ID is not created automatically and is retained with the submitted data.</p>
+    <p class="govuk-body">Use a unique tracking ID for each submission to help identify duplicate data.</p>
+
+    <h2 class="govuk-heading-l" id="response-codes">Response codes</h2>
+    <p class="govuk-body">The API uses standard HTTP status code groups. Common responses include:</p>
+    <div class="govuk-table__container">
+      <table class="govuk-table">
+        <caption class="govuk-table__caption govuk-table__caption--m">Common HTTP response codes</caption>
+        <thead class="govuk-table__head">
+          <tr class="govuk-table__row">
+            <th class="govuk-table__header" scope="col">Status code</th>
+            <th class="govuk-table__header" scope="col">Meaning</th>
+          </tr>
+        </thead>
+        <tbody class="govuk-table__body">
+          <tr class="govuk-table__row">
+            <th class="govuk-table__header" scope="row">200</th>
+            <td class="govuk-table__cell">Successful request</td>
+          </tr>
+          <tr class="govuk-table__row">
+            <th class="govuk-table__header" scope="row">201</th>
+            <td class="govuk-table__cell">Accepted and queued</td>
+          </tr>
+          <tr class="govuk-table__row">
+            <th class="govuk-table__header" scope="row">400</th>
+            <td class="govuk-table__cell">Invalid request</td>
+          </tr>
+          <tr class="govuk-table__row">
+            <th class="govuk-table__header" scope="row">403</th>
+            <td class="govuk-table__cell">Not permitted</td>
+          </tr>
+          <tr class="govuk-table__row">
+            <th class="govuk-table__header" scope="row">404</th>
+            <td class="govuk-table__cell">Not found</td>
+          </tr>
+          <tr class="govuk-table__row">
+            <th class="govuk-table__header" scope="row">429</th>
+            <td class="govuk-table__cell">Rate limit exceeded</td>
+          </tr>
+          <tr class="govuk-table__row">
+            <th class="govuk-table__header" scope="row">503</th>
+            <td class="govuk-table__cell">Temporarily unavailable</td>
+          </tr>
+          <tr class="govuk-table__row">
+            <th class="govuk-table__header" scope="row">504</th>
+            <td class="govuk-table__cell">Gateway timeout</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="govuk-body">The response body provides further error details.</p>
+
+    <h2 class="govuk-heading-l" id="request-limits">Request limits</h2>
+    <p class="govuk-body">The service may limit request rates to protect the platform. If a client makes too many requests in a short time, the API can return 429 responses.</p>
+
+    <h2 class="govuk-heading-l" id="large-result-sets">Large result sets</h2>
+    <p class="govuk-body">Collection endpoints limit the number of records returned on a page. Responses may include an <code>@odata.nextLink</code> when more records are available. You can also use <code>$top</code> and <code>$skip</code> query parameters to manage pages yourself.</p>
+
+    <h2 class="govuk-heading-l" id="filtering">Filtering and URL encoding</h2>
+    <p class="govuk-body">Some endpoints support the OData <code>$filter</code> query option to limit results. URL-encode values containing punctuation, including holding identifiers such as CPH numbers, so characters are interpreted as data rather than URL syntax.</p>
+
+    <h2 class="govuk-heading-l" id="standing-data">Standing data</h2>
+    <p class="govuk-body">The API documentation includes reference data for breeds, counties, exemption codes, FCI withdrawal periods, document types, gender, holding types, request types, species and stock types.</p>
+
+    <h2 class="govuk-heading-l" id="related-guidance">Related guidance</h2>
+    <ul class="govuk-list">
+      <li><a class="govuk-link" href="/sheep/cla/movements">Sheep movement integration guide</a></li>
+      <li><a class="govuk-link" href="/documentation/api-authentication">API authentication</a></li>
+      <li><a class="govuk-link" href="/documentation/tutorials">Tutorials</a></li>
+      <li><a class="govuk-link" href="/documentation/best-practices">Best practices</a></li>
+    </ul>
+  </div>
+</div>
+{% endblock %}

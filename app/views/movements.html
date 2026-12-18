@@ -1,0 +1,45 @@
+{% extends "layouts/main.html" %}
+
+{% set pageName = "Sheep movements" %}
+{% set navCurrent = "sheep" %}
+{% set breadcrumbItems = [
+  { text: "Home", href: "/connect-to-our-apis" },
+  { text: "Sheep", href: "/sheep" },
+  { text: "Movements" }
+] %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-xl">Sheep movements</h1>
+    <h2 class="govuk-heading-m">Overview</h2>
+    <p class="govuk-body">The Common Livestock Application (CLA) helps software users record movements of sheep and other ovine animals between livestock holdings in the UK.</p>
+    <p class="govuk-body">This guide explains the technical steps involved in submitting a movement, checking its acceptance and making corrections. It is intended for developers integrating software with the CLA service.</p>
+    <p class="govuk-body">Examples illustrate request and response formats. The example data is for explanation only and should not be treated as real livestock records.</p>
+
+    <h2 class="govuk-heading-l">Before you start</h2>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>Review the <a class="govuk-link" href="/apis/cla-public-ext">CLA API documentation</a> and its OpenAPI definition.</li>
+      <li>Set up application access and authentication using the <a class="govuk-link" href="/documentation/api-authentication">authentication guidance</a>.</li>
+      <li>Use the sandbox and test accounts to build and check your integration before requesting live access.</li>
+      <li>Check the <a class="govuk-link" href="/sheep/cla/movements/glossary">movement glossary</a> for identifiers and data formats.</li>
+    </ul>
+
+    <h2 class="govuk-heading-l">Movement lifecycle</h2>
+    <ol class="govuk-list govuk-list--number">
+      <li>Submit a movement request using the appropriate CLA endpoint.</li>
+      <li>Check the request and its processing outcome.</li>
+      <li>Review or confirm a movement where the process requires it.</li>
+      <li>Use the correction or undo operations when a submitted movement needs changing.</li>
+    </ol>
+    <p class="govuk-body">The exact endpoints, fields and allowed transitions depend on the operation. Check the OpenAPI definition before implementing a request.</p>
+
+    <h2 class="govuk-heading-l">Tracking requests</h2>
+    <p class="govuk-body">A unique <code>X-Correlation-ID</code> header can be used to identify a request across the platform. You can also include a client-generated <code>trackingId</code> in a request payload to help identify the submitted transaction later. See the <a class="govuk-link" href="/apis/cla-public-ext">CLA API guidance</a> for details.</p>
+
+    <h2 class="govuk-heading-l">Further guidance</h2>
+    <p class="govuk-body">Read the UK guidance on <a class="govuk-link" href="https://www.gov.uk/topic/keeping-farmed-animals/sheep-identity-registration">sheep and goat identification, registration and movements</a>.</p>
+    <p class="govuk-body"><a class="govuk-link" href="/sheep/cla/movements/glossary">View the movements glossary</a></p>
+  </div>
+</div>
+{% endblock %}

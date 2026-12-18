@@ -1,0 +1,44 @@
+{% extends "layouts/main.html" %}
+
+{% set pageName = "Movements glossary" %}
+{% set navCurrent = "sheep" %}
+{% set breadcrumbItems = [
+  { text: "Home", href: "/connect-to-our-apis" },
+  { text: "Sheep", href: "/sheep" },
+  { text: "Movements", href: "/sheep/cla/movements" },
+  { text: "Glossary" }
+] %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-xl">Movements glossary</h1>
+
+    <h2 class="govuk-heading-m">Holding CPH</h2>
+    <p class="govuk-body">A holding is land and buildings used to keep livestock. A County Parish Holding (CPH) number is a unique identifier assigned by the Rural Payments Agency. It has 9 digits, commonly written as <code>12/345/6789</code>.</p>
+
+    <h2 class="govuk-heading-m">Holding MHS</h2>
+    <p class="govuk-body">A 4-digit Meat Hygiene Service (MHS) number, usually assigned to an abattoir. It can be used as an alternative to a CPH when recording a movement to an abattoir.</p>
+
+    <h2 class="govuk-heading-m">Dates and times</h2>
+    <p class="govuk-body">CLA dates and times use an ISO 8601 representation of a .NET DateTimeOffset, in the form <code>yyyy-MM-ddTHH:mm:ssK</code>. UTC may be represented by <code>Z</code> or <code>+00:00</code>.</p>
+
+    <h2 class="govuk-heading-m">Tag numbers</h2>
+    <p class="govuk-body">Sheep and goat tag numbers start with <code>UK</code>, followed by 0 or 1, 6 digits, an optional space and 5 more digits. For example, <code>UK0123456 12345</code>.</p>
+
+    <h2 class="govuk-heading-m">Radio Frequency Identifier</h2>
+    <p class="govuk-body">An RFID is the unique number read from an electronic tag. CLA accepts hexadecimal, decimal and UK WYSIWYG formats.</p>
+
+    <h2 class="govuk-heading-m">Batch numbers</h2>
+    <p class="govuk-body">A batch records a flock or group of animals rather than identifying each animal separately. A sheep or goat batch number starts with <code>UK</code> followed by 6 digits. The reserved value <code>unknown</code> can be used when the batch number is not known.</p>
+
+    <h2 class="govuk-heading-m">Devices</h2>
+    <p class="govuk-body">A device is a tag attached to an animal. A tag upload registers a tag; a device application records that a tag is attached to an animal. A tag number identifies the tag whether or not it is currently attached.</p>
+
+    <h2 class="govuk-heading-m">Processing flags</h2>
+    <p class="govuk-body">Some endpoints use processing flags to change how a request is validated or handled. Only include a flag when it applies to the movement being submitted.</p>
+
+    <p class="govuk-body"><a class="govuk-link" href="/sheep/cla/movements">Back to sheep movements</a></p>
+  </div>
+</div>
+{% endblock %}

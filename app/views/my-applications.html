@@ -1,0 +1,48 @@
+{% extends "layouts/main.html" %}
+
+{% from "govuk/components/summary-list/macro.njk" import govukSummaryList %}
+
+{% set pageName = "Your applications" %}
+{% set navCurrent = "applications" %}
+{% set applicationsCurrent = "/my-applications" %}
+{% set breadcrumbItems = [
+  { text: "Home", href: "/connect-to-our-apis" },
+  { text: "Your applications" }
+] %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  {% include "includes/applications-sidebar.html" %}
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-l">Your applications</h1>
+    <p class="govuk-body">Signed in as {{ signedInUser }}. <a class="govuk-link" href="/my-account">View your account or sign out</a>.</p>
+    <p class="govuk-body">This is a prototype. Applications and API subscriptions are not real and are only available in this browser session.</p>
+
+    <a class="govuk-button" href="/create-application" role="button" data-module="govuk-button">Create an application</a>
+
+    {% if applications.length %}
+      <h2 class="govuk-heading-m">Applications you have created</h2>
+      {% for application in applications %}
+        {% set apiListHtml %}
+          <ul class="govuk-list">
+            {% for api in application.apis %}
+              <li><a class="govuk-link" href="{{ api.href }}">{{ api.name }}</a></li>
+            {% endfor %}
+          </ul>
+        {% endset %}
+        {{ govukSummaryList({
+          card: { title: { text: application.name } },
+          rows: [
+            { key: { text: "Name" }, value: { text: application.name } },
+            { key: { text: "Description" }, value: { text: application.description or "Not provided" } },
+            { key: { text: "Status" }, value: { html: '<strong class="govuk-tag govuk-tag--yellow">Sandbox</strong>' } },
+            { key: { text: "Selected APIs" }, value: { html: apiListHtml } }
+          ]
+        }) }}
+      {% endfor %}
+    {% else %}
+      <p class="govuk-body">You have not created any applications yet.</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

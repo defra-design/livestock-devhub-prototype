@@ -1,0 +1,64 @@
+{% extends "layouts/main.html" %}
+
+{% set pageName = "Authorisation" %}
+{% set navCurrent = "overview" %}
+{% set guidanceCurrent = "/documentation/api-authentication" %}
+{% set breadcrumbItems = [
+  { text: "Home", href: "/connect-to-our-apis" },
+  { text: "Getting started", href: "/getting-started" },
+  { text: "Authorisation" }
+] %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <nav class="govuk-grid-column-one-third devhub-sidebar" aria-label="Developer guidance">
+    <ul class="govuk-list ">
+      {% set guidanceLinks = [
+        { href: "/getting-started", text: "Getting started" },
+        { href: "/documentation/application-naming", text: "Application naming guidelines" },
+        { href: "/documentation/api-statuses", text: "API statuses" },
+        { href: "/documentation/reference-guide", text: "Reference guide" },
+        { href: "/documentation/best-practices", text: "Development practices" },
+        { href: "/documentation/fraud-prevention", text: "Send fraud prevention data" },
+        { href: "/documentation/api-authentication", text: "Authorisation" },
+        { href: "/documentation/tutorials", text: "Tutorials" },
+        { href: "/documentation/testing", text: "Testing in the sandbox" },
+        { href: "/documentation/terms-of-use", text: "Terms of use" }
+      ] %}
+      {% for link in guidanceLinks %}
+        <li><a class="govuk-link devhub-sidebar__link" href="{{ link.href }}"{% if guidanceCurrent == link.href %} aria-current="page"{% endif %}>{{ link.text }}</a></li>
+      {% endfor %}
+    </ul>
+  </nav>
+  <div class="govuk-grid-column-two-thirds" id="top">
+   
+{% raw %}
+<h1 class="govuk-heading-l">Authorisation</h1>
+
+
+
+    <hr class="govuk-section-break govuk-section-break--m govuk-section-break--visible" aria-hidden="true">
+
+    <section id="open-access">
+
+        <h2 class="govuk-heading-m">Open access endpoints</h2>
+
+        <p class="govuk-body">These endpoints are unrestricted and service general data held by us. They don't allow you to access secure taxpayer data.</p>
+
+        <h3 class="govuk-heading-s">Example</h3>
+
+<pre class="code--block">
+curl -H 'Accept: application/vnd.hmrc.1.0+json' \
+https://test-api.service.hmrc.gov.uk/hello/world
+</pre>
+
+        <div class="govuk-inset-text">
+            For a working example, see the <a class="govuk-link" href="/documentation/tutorials#open-endpoint">open access endpoint tutorial</a>.
+        </div>
+
+    </section>
+{% endraw %}
+    <p class="govuk-body"><a class="govuk-link" href="/support">Is this page not working properly?</a></p>
+  </div>
+</div>
+{% endblock %}

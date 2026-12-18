@@ -1,0 +1,68 @@
+{% extends "layouts/main.html" %}
+
+{% set pageName = "Send fraud prevention data" %}
+{% set navCurrent = "overview" %}
+{% set guidanceCurrent = "/documentation/fraud-prevention" %}
+{% set breadcrumbItems = [
+  { text: "Home", href: "/connect-to-our-apis" },
+  { text: "Getting started", href: "/getting-started" },
+  { text: "Send fraud prevention data" }
+] %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <nav class="govuk-grid-column-one-third devhub-sidebar" aria-label="Developer guidance">
+    <ul class="govuk-list ">
+      {% set guidanceLinks = [
+        { href: "/getting-started", text: "Getting started" },
+        { href: "/documentation/application-naming", text: "Application naming guidelines" },
+        { href: "/documentation/api-statuses", text: "API statuses" },
+        { href: "/documentation/reference-guide", text: "Reference guide" },
+        { href: "/documentation/best-practices", text: "Development practices" },
+        { href: "/documentation/fraud-prevention", text: "Send fraud prevention data" },
+        { href: "/documentation/api-authentication", text: "Authorisation" },
+        { href: "/documentation/tutorials", text: "Tutorials" },
+        { href: "/documentation/testing", text: "Testing in the sandbox" },
+        { href: "/documentation/terms-of-use", text: "Terms of use" }
+      ] %}
+      {% for link in guidanceLinks %}
+        <li><a class="govuk-link devhub-sidebar__link" href="{{ link.href }}"{% if guidanceCurrent == link.href %} aria-current="page"{% endif %}>{{ link.text }}</a></li>
+      {% endfor %}
+    </ul>
+  </nav>
+  <div class="govuk-grid-column-two-thirds" id="top">
+   
+{% raw %}
+<h1 class="govuk-heading-l" id="send-fraud-prevention-data">Send fraud prevention data</h1>
+
+<p class="govuk-body">Version 3.3 issued 27 January 2025 <br>
+<a class="govuk-link" href="/documentation/fraud-prevention/change-log">Check what has changed</a></p>
+<h2 class="govuk-heading-m" id="why-you-must-send-data">Why you must send data</h2>
+
+<p class="govuk-body">We monitor transactions to help protect your customers’ confidential data from criminals and fraudsters. To make this possible, you must send us specific types of user audit data.</p>
+<p class="govuk-body">When you use some of our APIs, you have to submit HTTP fraud prevention headers. We use the data to support prosecutions for tax and duty fraud.</p>
+
+<div class="govuk-warning-text">
+  <span class="govuk-warning-text__icon" aria-hidden="true">!</span>
+  <strong class="govuk-warning-text__text">
+    <span class="govuk-warning-text__assistive">Warning</span>
+    You are required by law to submit header data for the
+    <span>VAT (MTD)</span> and
+    <a class="govuk-link" href="/documentation/income-tax-mtd-end-to-end-service-guide">Income Tax Self Assessment (MTD)</a> APIs.
+    This includes all associated APIs and endpoints.
+  </strong>
+</div>
+<p class="govuk-body">We work with you to help meet this specification. If after discussions with
+HMRC an application continues to submit incorrect or missing data, software
+providers may be fined and blocked from using HMRC APIs.
+Check the <span>Compliance and Sanctions Guidelines (PDF)</span>.</p>
+<h3 class="govuk-heading-s" id="privacy-and-security">Privacy and security</h3>
+
+<p class="govuk-body">HMRC has the right to collect audit data. We follow best practices set out by the Information Commissioner’s Office.</p>
+<p class="govuk-body">Transaction monitoring is a key security approach used in the UK and globally. Our approach follows the <span>National Cyber Security Centre (NCSC) and the Cabinet Office’s recommended guidance (PDF)</span>.</p>
+<p class="govuk-body">For more information or to review your privacy notices, <span>check the data protection impact assessment (PDF)</span>. You can also <span>check the regulations</span>.</p>
+{% endraw %}
+    <p class="govuk-body"><a class="govuk-link" href="/support">Is this page not working properly?</a></p>
+  </div>
+</div>
+{% endblock %}

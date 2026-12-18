@@ -1,0 +1,21 @@
+{% extends "layouts/main.html" %}
+
+{% set pageName = "How to use test data" %}
+{% set navCurrent = "applications" %}
+{% set applicationsCurrent = "/applications/how-to-use-test-data" %}
+{% set breadcrumbItems = [
+  { text: "Home", href: "/connect-to-our-apis" },
+  { text: "Your applications", href: "/my-applications" },
+  { text: "How to use test data" }
+] %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  {% include "includes/applications-sidebar.html" %}
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-l">How to use test data</h1>
+    <p class="govuk-body">Test data will be available for activation once you have an active subscription to a Livestock Information Service (LIS) sandbox API endpoint. Information about subscribing to an API can be found in the <a class="govuk-link" href="/applications/how-to-develop-your-application#subscribing-to-apis">how to develop your application</a> section.</p>
+    <p class="govuk-body">Once your test data is activated, you will be able to view and download it. Instructions for use will be shown once the test data is generated.</p>
+  </div>
+</div>
+{% endblock %}

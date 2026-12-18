@@ -1,0 +1,89 @@
+{% extends "layouts/main.html" %}
+
+{% set pageName = "Testing in the sandbox" %}
+{% set navCurrent = "overview" %}
+{% set guidanceCurrent = "/documentation/testing" %}
+{% set breadcrumbItems = [
+  { text: "Home", href: "/connect-to-our-apis" },
+  { text: "Getting started", href: "/getting-started" },
+  { text: "Testing in the sandbox" }
+] %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <nav class="govuk-grid-column-one-third devhub-sidebar" aria-label="Developer guidance">
+    <ul class="govuk-list ">
+      {% set guidanceLinks = [
+        { href: "/getting-started", text: "Getting started" },
+        { href: "/documentation/application-naming", text: "Application naming guidelines" },
+        { href: "/documentation/api-statuses", text: "API statuses" },
+        { href: "/documentation/reference-guide", text: "Reference guide" },
+        { href: "/documentation/best-practices", text: "Development practices" },
+        { href: "/documentation/fraud-prevention", text: "Send fraud prevention data" },
+        { href: "/documentation/api-authentication", text: "Authorisation" },
+        { href: "/documentation/tutorials", text: "Tutorials" },
+        { href: "/documentation/testing", text: "Testing in the sandbox" },
+        { href: "/documentation/terms-of-use", text: "Terms of use" }
+      ] %}
+      {% for link in guidanceLinks %}
+        <li><a class="govuk-link devhub-sidebar__link" href="{{ link.href }}"{% if guidanceCurrent == link.href %} aria-current="page"{% endif %}>{{ link.text }}</a></li>
+      {% endfor %}
+    </ul>
+  </nav>
+  <div class="govuk-grid-column-two-thirds" id="top">
+   
+{% raw %}
+<h1 class="govuk-heading-l">Testing in the sandbox</h1>
+
+
+
+    <hr class="govuk-section-break govuk-section-break--m govuk-section-break--visible">
+
+    <h2 class="govuk-heading-m">Test users, test data and stateful behaviour</h2>
+
+    <h3 class="govuk-heading-s">Test users</h3>
+    <p class="govuk-body">To test <a class="govuk-link" href="/documentation/authorisation/user-restricted-endpoints">user-restricted endpoints</a>,
+        you must create a test user. You can use:
+    </p>
+    <ul class="govuk-list govuk-list--bullet">
+        <li>the <span>create test user service</span>
+            to create individuals or organisations with a default set of enrolments
+        </li>
+        <li>the <span>Create Test User API</span>
+            to create a wider variety of test users including agents or if you use automated testing
+        </li>
+    </ul>
+    <p class="govuk-body">Each test user is unique, with its own user ID, password and tax identifiers (for example SA UTR and NINO for an
+        individual). We generate the test user details automatically - you cannot choose them.
+    </p>
+    <p class="govuk-body">Use the test user’s user ID and password to sign in during the
+        <a class="govuk-link" href="/documentation/authorisation/user-restricted-endpoints">authorisation process</a>.
+    </p>
+    <p class="govuk-body">Use the same test user’s tax identifiers when testing calls to our APIs. You should also test failure cases by
+        using different tax identifiers.
+    </p>
+    <p class="govuk-body">You can create multiple test users, which will be generated in a default test state.</p>
+    <p class="govuk-body">Test users can be reused, so we recommend checking if you have any unused test users before creating a new one.</p>
+    <p class="govuk-body">Test users that have not been tested against within a 3-month period will be automatically deleted.</p>
+    <p class="govuk-body">You can share test users across applications and between test team members.</p>
+
+    <h3 class="govuk-heading-s">Other test data</h3>
+    <p class="govuk-body">Some APIs on the sandbox are stateless - they return hard-coded happy path responses. You don’t need to set up
+        any other test data for these APIs.
+    </p>
+    <p class="govuk-body">Some APIs on the sandbox are stateful - they let you send test data through create (POST) or update (PUT)
+        requests and then read back that same data through retrieval (GET) requests.
+    </p>
+    <p class="govuk-body">Some stateful APIs have an accompanying test support API for setting up test data, which you can find on our
+        <a class="govuk-link" href="/apis">API documentation page</a>.
+        For example, the Individual Tax API only supports retrieval (GET) requests so the accompanying Individual PAYE
+        Test Support API can create (POST) test data for it.
+    </p>
+    <p class="govuk-body">For stateful APIs where there is no way to clear down test data, the best way to start anew is to
+        <span>create a new test user</span>.
+    </p>
+{% endraw %}
+    <p class="govuk-body"><a class="govuk-link" href="/support">Is this page not working properly?</a></p>
+  </div>
+</div>
+{% endblock %}

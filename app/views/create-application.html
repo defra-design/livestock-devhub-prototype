@@ -1,0 +1,57 @@
+{% extends "layouts/main.html" %}
+
+{% from "govuk/components/input/macro.njk" import govukInput %}
+{% from "govuk/components/textarea/macro.njk" import govukTextarea %}
+{% from "govuk/components/checkboxes/macro.njk" import govukCheckboxes %}
+{% from "govuk/components/error-summary/macro.njk" import govukErrorSummary %}
+
+{% set pageName = ("Error: " if errorList.length else "") + "Create an application" %}
+{% set navCurrent = "applications" %}
+{% set breadcrumbItems = [
+  { text: "Home", href: "/connect-to-our-apis" },
+  { text: "Your applications", href: "/my-applications" },
+  { text: "Create an application" }
+] %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    {% if errorList.length %}
+      {{ govukErrorSummary({ titleText: "There is a problem", errorList: errorList }) }}
+    {% endif %}
+
+    <h1 class="govuk-heading-xl">Create an application</h1>
+    <p class="govuk-body">Choose the APIs you want to subscribe to. This prototype will not create a real application or subscription.</p>
+
+    <form action="/create-application" method="post" novalidate>
+      {{ govukInput({
+        id: "application-name",
+        name: "_applicationName",
+        value: applicationName,
+        label: { text: "Application name", classes: "govuk-label--m" },
+        errorMessage: { text: errors["application-name"] } if errors["application-name"]
+      }) }}
+
+      {{ govukTextarea({
+        id: "application-description",
+        name: "_applicationDescription",
+        value: applicationDescription,
+        rows: 3,
+        label: { text: "Description (optional)", classes: "govuk-label--m" },
+        hint: { text: "Tell us what your application does." }
+      }) }}
+
+      {{ govukCheckboxes({
+        idPrefix: "apis",
+        name: "_apis",
+        fieldset: { legend: { text: "Select APIs", classes: "govuk-fieldset__legend--m" } },
+        hint: { text: "Select all that apply." },
+        items: apiOptions,
+        errorMessage: { text: errors.apis } if errors.apis
+      }) }}
+
+      <button class="govuk-button" data-module="govuk-button" type="submit">Create application</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

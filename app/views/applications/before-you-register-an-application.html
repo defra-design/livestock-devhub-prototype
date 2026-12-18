@@ -1,0 +1,24 @@
+{% extends "layouts/main.html" %}
+
+{% set pageName = "Before you register an application" %}
+{% set navCurrent = "applications" %}
+{% set applicationsCurrent = "/applications/before-you-register-an-application" %}
+{% set breadcrumbItems = [
+  { text: "Home", href: "/connect-to-our-apis" },
+  { text: "Your applications", href: "/my-applications" },
+  { text: "Before you register an application" }
+] %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  {% include "includes/applications-sidebar.html" %}
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-l">Before you register your application</h1>
+    <p class="govuk-body">Make sure you do the following:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>see which <a class="govuk-link" href="/apis">public APIs you can use</a></li>
+      <li>read the <a class="govuk-link" href="https://oauth.net/2/" rel="noreferrer noopener" target="_blank">OAuth 2.0 specification (opens in new tab)</a></li>
+    </ul>
+  </div>
+</div>
+{% endblock %}

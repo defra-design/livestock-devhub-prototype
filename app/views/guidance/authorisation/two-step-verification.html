@@ -1,0 +1,61 @@
+{% extends "layouts/main.html" %}
+
+{% set pageName = "Authorisation" %}
+{% set navCurrent = "overview" %}
+{% set guidanceCurrent = "/documentation/api-authentication" %}
+{% set breadcrumbItems = [
+  { text: "Home", href: "/connect-to-our-apis" },
+  { text: "Getting started", href: "/getting-started" },
+  { text: "Authorisation" }
+] %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <nav class="govuk-grid-column-one-third devhub-sidebar" aria-label="Developer guidance">
+    <ul class="govuk-list ">
+      {% set guidanceLinks = [
+        { href: "/getting-started", text: "Getting started" },
+        { href: "/documentation/application-naming", text: "Application naming guidelines" },
+        { href: "/documentation/api-statuses", text: "API statuses" },
+        { href: "/documentation/reference-guide", text: "Reference guide" },
+        { href: "/documentation/best-practices", text: "Development practices" },
+        { href: "/documentation/fraud-prevention", text: "Send fraud prevention data" },
+        { href: "/documentation/api-authentication", text: "Authorisation" },
+        { href: "/documentation/tutorials", text: "Tutorials" },
+        { href: "/documentation/testing", text: "Testing in the sandbox" },
+        { href: "/documentation/terms-of-use", text: "Terms of use" }
+      ] %}
+      {% for link in guidanceLinks %}
+        <li><a class="govuk-link devhub-sidebar__link" href="{{ link.href }}"{% if guidanceCurrent == link.href %} aria-current="page"{% endif %}>{{ link.text }}</a></li>
+      {% endfor %}
+    </ul>
+  </nav>
+  <div class="govuk-grid-column-two-thirds" id="top">
+   
+{% raw %}
+<h1 class="govuk-heading-l">Authorisation</h1>
+
+
+
+    <hr class="govuk-section-break govuk-section-break--m govuk-section-break--visible" aria-hidden="true">
+
+    <section id="two-step-verification">
+            <h2 class="govuk-heading-m" id="2sv">2-step verification</h2>
+            <p class="govuk-body">2-step verification (2SV) is an extra security step that takes place during the process for getting an <a class="govuk-link" href="/documentation/authorisation/user-restricted-endpoints">OAuth 2.0 access token</a> for user-restricted endpoints.</p>
+            <p class="govuk-body">It occurs immediately after the user has signed in, and requires them to have their mobile or landline phone to hand.</p>
+            <p class="govuk-body">First time through, the user must register for 2SV. The options are:</p>
+            <ul class="govuk-list govuk-list--bullet">
+                <li><strong class="bold-small">mobile phone</strong> - 6-digit code via SMS</li>
+                <li><strong class="bold-small">landline</strong> - 6-digit code via voice message</li>
+                <li><strong class="bold-small">app</strong> - QR code displayed on-screen, to be scanned using a device running an authenticator app</li>
+            </ul>
+            <p class="govuk-body">Second and subsequent times through, the user must complete 2SV using their chosen method. Because 2SV is part of the API authorisation process, users do not need to complete it every time they use an API, only when their token expires (after 18 months) or if they are granting access to additional scopes.</p>
+            <p class="govuk-body">The following diagram illustrates the user journey:</p>
+
+            2 step verification user journey
+    </section>
+{% endraw %}
+    <p class="govuk-body"><a class="govuk-link" href="/support">Is this page not working properly?</a></p>
+  </div>
+</div>
+{% endblock %}

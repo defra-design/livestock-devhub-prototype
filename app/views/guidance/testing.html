@@ -1,0 +1,77 @@
+{% extends "layouts/main.html" %}
+
+{% set pageName = "Testing in the sandbox" %}
+{% set navCurrent = "overview" %}
+{% set guidanceCurrent = "/documentation/testing" %}
+{% set breadcrumbItems = [
+  { text: "Home", href: "/connect-to-our-apis" },
+  { text: "Getting started", href: "/getting-started" },
+  { text: "Testing in the sandbox" }
+] %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <nav class="govuk-grid-column-one-third devhub-sidebar" aria-label="Developer guidance">
+    <ul class="govuk-list ">
+      {% set guidanceLinks = [
+        { href: "/getting-started", text: "Getting started" },
+        { href: "/documentation/application-naming", text: "Application naming guidelines" },
+        { href: "/documentation/api-statuses", text: "API statuses" },
+        { href: "/documentation/reference-guide", text: "Reference guide" },
+        { href: "/documentation/best-practices", text: "Development practices" },
+        { href: "/documentation/fraud-prevention", text: "Send fraud prevention data" },
+        { href: "/documentation/api-authentication", text: "Authorisation" },
+        { href: "/documentation/tutorials", text: "Tutorials" },
+        { href: "/documentation/testing", text: "Testing in the sandbox" },
+        { href: "/documentation/terms-of-use", text: "Terms of use" }
+      ] %}
+      {% for link in guidanceLinks %}
+        <li><a class="govuk-link devhub-sidebar__link" href="{{ link.href }}"{% if guidanceCurrent == link.href %} aria-current="page"{% endif %}>{{ link.text }}</a></li>
+      {% endfor %}
+    </ul>
+  </nav>
+  <div class="govuk-grid-column-two-thirds" id="top">
+   
+{% raw %}
+<h1 class="govuk-heading-l">Testing in the sandbox</h1>
+
+
+
+    <hr class="govuk-section-break govuk-section-break--m govuk-section-break--visible" aria-hidden="true">
+
+    <h2 class="govuk-heading-m">Getting started</h2>
+    <p class="govuk-body">Use our sandbox environment to test your application against our RESTful APIs before going live.
+        This environment does not support our XML APIs which must be tested as explained in the
+        <span>Basic guide for software developers</span>.
+    </p>
+    <h3 class="govuk-heading-s">1. Add an application</h3>
+    <p class="govuk-body"><a class="govuk-link" href="/my-account">Add a sandbox application</a> to use for testing.</p>
+    <p class="govuk-body">Sandbox applications follow a defined lifecycle to ensure only active applications are retained. You will receive an email before your application is deleted.</p>
+    <ul class="govuk-list govuk-list--bullet">
+        <li>Sandbox applications are automatically deleted if they do not make an API call within 30 days of creation.</li>
+        <li>Applications that have previously made API calls but then remain inactive for 6 months will also be deleted.</li>
+    </ul>
+    <h3 class="govuk-heading-s">2. Subscribe to APIs</h3>
+    <p class="govuk-body">You must subscribe to APIs before your application can access them. Subscribe on the manage API subscriptions page.</p>
+    <h3 class="govuk-heading-s">3. Get sandbox credentials</h3>
+    <p class="govuk-body">Get these from the manage credentials page. They are only valid for the sandbox environment.</p>
+    <h3 class="govuk-heading-s">4. Configure your application for sandbox</h3>
+    <p class="govuk-body">Configure your application to make authorisation and API calls to sandbox endpoints using your sandbox credentials and the base URL <code class="code--slim">https://test-api.service.hmrc.gov.uk</code>.</p>
+    <h3 class="govuk-heading-s">5. Create test users and other test data</h3>
+    <p class="govuk-body">To test <a class="govuk-link" href="/documentation/authorisation/user-restricted-endpoints">user-restricted endpoints</a>, you need to create <a class="govuk-link" href="/documentation/testing/test-users-test-data-stateful-behaviour">test users and potentially other test data</a>.</p>
+    <h3 class="govuk-heading-s">6. Test the authorisation process</h3>
+    <p class="govuk-body">If you’re testing <a class="govuk-link" href="/documentation/authorisation/user-restricted-endpoints">user-restricted endpoints</a>, trigger the authorisation process from your application:</p>
+    <ul class="govuk-list govuk-list--bullet">
+        <li>Sign in with the credentials for the test user you created. Note that sandbox doesn’t include 2-step verification or identity checks.</li>
+        <li>Complete the journey by granting authority to your application.</li>
+        <li>We will return control back to your application, which should then obtain an OAuth token for use in subsequent API calls.</li>
+    </ul>
+    <p class="govuk-body">Remember to test failure cases by selecting “Do not grant authority” after signing in.</p>
+    <h3 class="govuk-heading-s">7. Test API calls</h3>
+    <p class="govuk-body">Use your application to make calls to our sandbox APIs.</p>
+    <p class="govuk-body">Remember to test the error scenarios mentioned in the API documentation.</p>
+{% endraw %}
+    <p class="govuk-body"><a class="govuk-link" href="/support">Is this page not working properly?</a></p>
+  </div>
+</div>
+{% endblock %}

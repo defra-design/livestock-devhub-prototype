@@ -1,0 +1,96 @@
+{% extends "layouts/main.html" %}
+
+{% from "govuk/components/inset-text/macro.njk" import govukInsetText %}
+
+{% set pageName = "How to develop your application" %}
+{% set navCurrent = "applications" %}
+{% set applicationsCurrent = "/applications/how-to-develop-your-application" %}
+{% set breadcrumbItems = [
+  { text: "Home", href: "/connect-to-our-apis" },
+  { text: "Your applications", href: "/my-applications" },
+  { text: "How to develop your application" }
+] %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  {% include "includes/applications-sidebar.html" %}
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-l">How to develop your application</h1>
+    <p class="govuk-body">The following sections will guide you on how to develop your own applications using our Developer Hub APIs and services.</p>
+
+    <h2 class="govuk-heading-m" id="application-types">Application types</h2>
+    <p class="govuk-body">The Developer Hub allows you to create 3 different types of application, once your account is created and active:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>web application – a standard website application run in a browser</li>
+      <li>native application – such as a local desktop install</li>
+      <li>SPA application – a single page application run in a browser</li>
+    </ul>
+
+    <h2 class="govuk-heading-m" id="application-environments">Application environments</h2>
+    {{ govukInsetText({
+      text: "You must build your application in the test environment (sandbox) first. Once our developer support team accepts the testing is sufficient, you can build in the live environment (production)."
+    }) }}
+    <p class="govuk-body">The following tags show which environment you are building in:</p>
+    <p class="govuk-body">
+      <strong class="govuk-tag govuk-tag--yellow">Sandbox</strong>
+      <strong class="govuk-tag govuk-tag--green">Production</strong>
+    </p>
+    <p class="govuk-body">Take care to manage your application in the correct environment.</p>
+
+    <h2 class="govuk-heading-m" id="naming-your-application">Naming your application</h2>
+    <p class="govuk-body">The name of your application cannot:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>use or refer to ‘Livestock’</li>
+      <li>be the same or similar to an existing name on the Developer Hub</li>
+      <li>be the same or similar to a trademarked name registered by another business outside the Developer Hub</li>
+      <li>contain offensive words or phrases</li>
+      <li>mislead users into believing it has special status or power – for example, associating your application with government, local authorities or institutions, like Royal Tax App</li>
+    </ul>
+    <p class="govuk-body">‘The same’ means a name that is identical or where the only difference is punctuation or a special character.</p>
+    <p class="govuk-body">This does not apply if both:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>the name will be part of a group with an existing application with the same or similar name</li>
+      <li>the administrators of the existing application give you permission to use the name</li>
+    </ul>
+    <p class="govuk-body">We have the right to delete your application at any point, for any reason.</p>
+
+    <h2 class="govuk-heading-m" id="using-your-application">Using your application</h2>
+    <p class="govuk-body">To start using our RESTful APIs with your application:</p>
+    <ol class="govuk-list govuk-list--number">
+      <li>Add the application to our test environment (sandbox) or live environment (production).</li>
+      <li>Copy credentials and keys.</li>
+      <li>Choose which sandbox or production APIs you want to subscribe to.</li>
+      <li>Once active, get the credentials your application needs to interact with our APIs.</li>
+    </ol>
+
+    <h2 class="govuk-heading-m" id="subscribing-to-apis">Subscribing to APIs</h2>
+    <p class="govuk-body">Once your application has been created, you can subscribe to available livestock APIs, depending on your application environment.</p>
+    <p class="govuk-body">For your application to integrate with a livestock API, you must first subscribe to the API to get a subscription key.</p>
+    <p class="govuk-body">Before any subscription keys are produced, an internal process is carried out to grant access. Depending on the API, this can take up to 5 working days.</p>
+    {{ govukInsetText({
+      text: "You must subscribe your application in the test environment (sandbox) first. Once our developer support team accepts the testing is sufficient, you can subscribe in the live environment (production)."
+    }) }}
+    <p class="govuk-body">A subscription can have one of the following statuses:</p>
+    <ul class="govuk-list govuk-list--spaced">
+      <li><strong class="govuk-tag govuk-tag--blue">Submitted</strong> – being reviewed, allow 5 working days</li>
+      <li><strong class="govuk-tag govuk-tag--green">Active</strong> – approved and ready to use</li>
+      <li><strong class="govuk-tag govuk-tag--grey">Cancelled</strong> – unsubscribe and try again</li>
+      <li><strong class="govuk-tag govuk-tag--red">Rejected</strong> – unsubscribe and try again, the reason for rejection is shown</li>
+    </ul>
+
+    <h2 class="govuk-heading-m" id="subscription-keys">Subscription keys and additional credentials</h2>
+    <p class="govuk-body">Once your subscription is activated by our developer support team, you can view subscription keys and additional credentials by opening the panel for the activated API subscription.</p>
+    <p class="govuk-body">The additional credentials button is shown with the subscription keys, so you can copy and use them. Depending on the API, you will be able to view different credential details.</p>
+    <p class="govuk-body">You can unsubscribe or view the reason your subscription was rejected. If your subscription is cancelled or rejected, unsubscribe and subscribe again to restart the approval process.</p>
+
+    <h2 class="govuk-heading-m" id="client-secrets">Client secrets</h2>
+    <p class="govuk-body">You can generate new client secrets. Once new secrets are generated, any existing secrets will expire immediately and will no longer be valid.</p>
+    <p class="govuk-body">You can generate your primary or secondary secrets separately. Each expires after one year.</p>
+
+    <h2 class="govuk-heading-m" id="redirect-urls">Redirect URLs</h2>
+    <p class="govuk-body">For web or SPA applications, you can add, edit and remove up to 15 redirect URLs.</p>
+    <p class="govuk-body">To protect your application from phishing attacks, the redirect URL you use for authorisation (in your call to the Livestock authorisation endpoint) must match one of your added redirect URLs.</p>
+    <p class="govuk-body">Native applications have a redirect URL added automatically.</p>
+  </div>
+</div>
+{% endblock %}

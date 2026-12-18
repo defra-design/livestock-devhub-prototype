@@ -1,0 +1,96 @@
+{% extends "layouts/main.html" %}
+
+{% set pageName = "Digital Waste Tracking Receipt API" %}
+{% set navCurrent = "apis" %}
+{% set breadcrumbItems = [
+  { text: "Home", href: "/connect-to-our-apis" },
+  { text: "API documentation", href: "/apis" },
+  { text: "Digital Waste Tracking Receipt API" }
+] %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <nav class="govuk-grid-column-one-third devhub-sidebar" aria-label="API page sections">
+    <ul class="govuk-list">
+      <li><a class="govuk-link devhub-sidebar__link" href="#overview">Overview</a></li>
+      <li><a class="govuk-link devhub-sidebar__link" href="#openapi">OpenAPI</a></li>
+      <li><a class="govuk-link devhub-sidebar__link" href="#authentication">Authentication</a></li>
+      <li><a class="govuk-link devhub-sidebar__link" href="#environments">Environments</a></li>
+      <li><a class="govuk-link devhub-sidebar__link" href="#endpoints">Endpoints</a></li>
+      <li><a class="govuk-link devhub-sidebar__link" href="#related-guidance">Related guidance</a></li>
+    </ul>
+  </nav>
+  <div class="govuk-grid-column-two-thirds">
+    <span class="govuk-caption-xl">Waste tracking API</span>
+    <h1 class="govuk-heading-xl">Digital Waste Tracking Receipt API</h1>
+    <p class="govuk-body-l">Report waste movements arriving at permitted or licensed waste receiving sites.</p>
+    <p class="govuk-body">
+      <strong class="govuk-tag govuk-tag--blue">REST API</strong>
+      <strong class="govuk-tag govuk-tag--yellow">Public beta</strong>
+    </p>
+
+    <h2 class="govuk-heading-l" id="overview">Overview</h2>
+    <p class="govuk-body">This API is for waste receivers, software developers and third-party software users. It allows operators to report details of waste received at their sites.</p>
+    <p class="govuk-body">The specification is in public beta. For current policy and reporting timelines, see the <a class="govuk-link" href="https://www.gov.uk/government/publications/digital-waste-tracking-service/digital-waste-tracking-service">digital waste tracking service guidance</a>.</p>
+    <dl class="govuk-summary-list govuk-!-margin-bottom-8">
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Version</dt>
+        <dd class="govuk-summary-list__value">1.0</dd>
+      </div>
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Lifecycle stage</dt>
+        <dd class="govuk-summary-list__value">Public beta</dd>
+      </div>
+    </dl>
+
+    <h2 class="govuk-heading-l" id="openapi">OpenAPI</h2>
+    <p class="govuk-body">Use the OpenAPI definition for request and response schemas, validation rules and examples.</p>
+    <p class="govuk-body"><a class="govuk-link" href="/public/waste-tracking-receipt-api.json">View the Receipt API OpenAPI file (JSON)</a></p>
+
+    <h2 class="govuk-heading-l" id="authentication">Authentication</h2>
+    <p class="govuk-body">Send an OAuth access token in the <code>Authorization</code> header using the Bearer scheme. You need credentials from the Digital Waste Tracking team and an API code to submit waste movements.</p>
+    <p class="govuk-body">See <a class="govuk-link" href="/apis/digital-waste-tracking-receipt/getting-started">getting started with the Receipt API</a> for registration and testing steps.</p>
+
+    <h2 class="govuk-heading-l" id="environments">Environments</h2>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>External test: <code class="devhub-api-url">https://waste-tracking.integration.api.defra.gov.uk</code></li>
+      <li>Production: <code class="devhub-api-url">https://waste-tracking.api.defra.gov.uk</code></li>
+    </ul>
+
+    <h2 class="govuk-heading-l" id="endpoints">Endpoints</h2>
+    <p class="govuk-body">The API uses JSON and standard HTTP response codes. The production approval test endpoint is only available in the external test environment.</p>
+    <a class="govuk-button" href="/apis/digital-waste-tracking-receipt/code-reference" target="_blank" rel="noopener noreferrer" role="button" data-module="govuk-button">See endpoint code reference (opens in a new tab)</a>
+
+    <div class="govuk-table__container">
+      <table class="govuk-table">
+        <caption class="govuk-table__caption govuk-table__caption--m">Available endpoints</caption>
+        <thead class="govuk-table__head">
+          <tr class="govuk-table__row">
+            <th class="govuk-table__header" scope="col">Method</th>
+            <th class="govuk-table__header" scope="col">Endpoint</th>
+            <th class="govuk-table__header" scope="col">Purpose</th>
+          </tr>
+        </thead>
+        <tbody class="govuk-table__body">
+          <tr class="govuk-table__row"><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--blue">POST</strong></td><td class="govuk-table__cell"><code>/movements/receive</code></td><td class="govuk-table__cell">Create a waste movement record</td></tr>
+          <tr class="govuk-table__row"><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--blue">PUT</strong></td><td class="govuk-table__cell"><code>/movements/{wasteTrackingId}/receive</code></td><td class="govuk-table__cell">Update a waste movement record</td></tr>
+          <tr class="govuk-table__row"><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--blue">POST</strong></td><td class="govuk-table__cell"><code>/production-approval-tests</code></td><td class="govuk-table__cell">Validate production approval test scenarios</td></tr>
+          <tr class="govuk-table__row"><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--blue">GET</strong></td><td class="govuk-table__cell"><code>/reference-data/ewc-codes</code></td><td class="govuk-table__cell">European Waste Codes</td></tr>
+          <tr class="govuk-table__row"><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--blue">GET</strong></td><td class="govuk-table__cell"><code>/reference-data/hazardous-property-codes</code></td><td class="govuk-table__cell">Hazardous property codes</td></tr>
+          <tr class="govuk-table__row"><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--blue">GET</strong></td><td class="govuk-table__cell"><code>/reference-data/disposal-or-recovery-codes</code></td><td class="govuk-table__cell">Disposal or recovery codes</td></tr>
+          <tr class="govuk-table__row"><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--blue">GET</strong></td><td class="govuk-table__cell"><code>/reference-data/container-types</code></td><td class="govuk-table__cell">Container types</td></tr>
+          <tr class="govuk-table__row"><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--blue">GET</strong></td><td class="govuk-table__cell"><code>/reference-data/pop-names</code></td><td class="govuk-table__cell">Persistent organic pollutant names</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="govuk-body">A successful production approval test request does not mean every scenario passed. Check each result's status and message.</p>
+
+    <h2 class="govuk-heading-l" id="related-guidance">Related guidance</h2>
+    <ul class="govuk-list">
+      <li><a class="govuk-link" href="/apis/digital-waste-tracking-receipt/getting-started">Getting started with the Receipt API</a></li>
+      <li><a class="govuk-link" href="https://defra.github.io/waste-tracking-service/production/api-terms-of-service/">Receipt API terms of service</a></li>
+      <li><a class="govuk-link" href="mailto:WasteTracking_Developers@defra.gov.uk">Contact the Receipt of Waste API support team</a></li>
+    </ul>
+  </div>
+</div>
+{% endblock %}

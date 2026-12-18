@@ -1,0 +1,117 @@
+{% extends "layouts/main.html" %}
+
+{% set pageName = "Change log" %}
+{% set navCurrent = "overview" %}
+{% set guidanceCurrent = "/documentation/fraud-prevention" %}
+{% set breadcrumbItems = [
+  { text: "Home", href: "/connect-to-our-apis" },
+  { text: "Getting started", href: "/getting-started" },
+  { text: "Change log" }
+] %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <nav class="govuk-grid-column-one-third devhub-sidebar" aria-label="Developer guidance">
+    <ul class="govuk-list ">
+      {% set guidanceLinks = [
+        { href: "/getting-started", text: "Getting started" },
+        { href: "/documentation/application-naming", text: "Application naming guidelines" },
+        { href: "/documentation/api-statuses", text: "API statuses" },
+        { href: "/documentation/reference-guide", text: "Reference guide" },
+        { href: "/documentation/best-practices", text: "Development practices" },
+        { href: "/documentation/fraud-prevention", text: "Send fraud prevention data" },
+        { href: "/documentation/api-authentication", text: "Authorisation" },
+        { href: "/documentation/tutorials", text: "Tutorials" },
+        { href: "/documentation/testing", text: "Testing in the sandbox" },
+        { href: "/documentation/terms-of-use", text: "Terms of use" }
+      ] %}
+      {% for link in guidanceLinks %}
+        <li><a class="govuk-link devhub-sidebar__link" href="{{ link.href }}"{% if guidanceCurrent == link.href %} aria-current="page"{% endif %}>{{ link.text }}</a></li>
+      {% endfor %}
+    </ul>
+  </nav>
+  <div class="govuk-grid-column-two-thirds" id="top">
+   
+{% raw %}
+<h1 class="govuk-heading-l" id="change-log">Change log</h1>
+
+<h3 class="govuk-heading-s" id="version-3-3">Version 3.3</h3>
+
+<h4 class="govuk-heading-s" id="27-january-2025">27 January 2025</h4>
+
+
+<ul class="govuk-list govuk-list--bullet">
+<li>Clarification that for Gov-Client-Multi-Factor, the timestamp field must contain a T and use the 24 hour format.</li>
+<li>Clarification that for Gov-Client-Screens and Gov-Client-Window-Size, width and height must be positive whole numbers.</li>
+<li>Clarification that the separators used in Gov-Client-User-Agent must not be percent encoded.</li>
+<li>Correction that for Gov-Vendor-Forwarded, the <em>first</em> hop must contain the value of Gov-Vendor-Public-IP.</li>
+</ul>
+<p class="govuk-body">The <span>Directions</span> were updated 16 April 2025.</p>
+<p class="govuk-body">To check what you need to send, <span>select your connection method</span>.</p>
+<h3 class="govuk-heading-s" id="version-3-2">Version 3.2</h3>
+
+<h4 class="govuk-heading-s" id="1-august-2023">1 August 2023</h4>
+
+
+<ul class="govuk-list govuk-list--bullet">
+<li>For the mobile application via server and mobile application direct connection methods, you do not need to provide a
+value for <code>os</code> in Gov-Client-User-IDs. If your application submits values for <code>os</code> it is not an issue.</li>
+<li>For the mobile application via server and mobile application direct connection methods, you do not need to submit
+values for Gov-Client-MAC-Addresses. If your application submits values for this header it is not an issue.</li>
+<li>For the web application via server connection method, you do not need to submit a value for
+Gov-Client-Browser-Do-Not-Track. If your application submits values for this header it is not an issue.</li>
+<li>Clarification that Gov-Vendor-Forwarded must contain values from Gov-Vendor-Public-IP and Gov-Client-Public-IP</li>
+<li>Clarification on how many key-value pairs to include in Gov-Vendor-Version</li>
+</ul>
+<h3 class="govuk-heading-s" id="version-3-1">Version 3.1</h3>
+
+<h4 class="govuk-heading-s" id="4-april-2022">4 April 2022</h4>
+
+
+<ul class="govuk-list govuk-list--bullet">
+<li>Clarification on format for Gov-Client-Timezone</li>
+</ul>
+<h4 class="govuk-heading-s" id="31-january-2022">31 January 2022</h4>
+
+
+<ul class="govuk-list govuk-list--bullet">
+<li>For the web application via server connection method, you do not need to submit values for Gov-Client-Browser-Plugins, Gov-Client-Local-IPs or Gov-Client-Local-IPs-Timestamp. If your application submits values for these headers it is not an issue.</li>
+<li>For all connection methods other than web application via server, you still need to submit values for Gov-Client-Local-IPs and Gov-Client-Local-IPs-Timestamp</li>
+</ul>
+<h3 class="govuk-heading-s" id="version-3-0">Version 3.0</h3>
+
+<h4 class="govuk-heading-s" id="12-july-2021">12 July 2021</h4>
+
+
+<ul class="govuk-list govuk-list--bullet">
+<li>Clarification on fields for Gov-Client-User IDs</li>
+</ul>
+<h4 class="govuk-heading-s" id="3-june-2021">3 June 2021</h4>
+
+
+<ul class="govuk-list govuk-list--bullet">
+<li>Added a link to the Compliance and Sanctions Guidelines</li>
+</ul>
+<h4 class="govuk-heading-s" id="30-april-2021">30 April 2021</h4>
+
+
+<ul class="govuk-list govuk-list--bullet">
+<li>Clarification on the format for Gov-Client-Public-IP-Timestamp and Gov-Client-Local-IPs-Timestamp</li>
+</ul>
+<h4 class="govuk-heading-s" id="6-january-2021">6 January 2021</h4>
+
+
+<ul class="govuk-list govuk-list--bullet">
+<li>Gov-Client-Local-IPs-Timestamp is a new header for all connection methods</li>
+<li>Gov-Client-Public-IP-Timestamp is a new header for via server connection methods</li>
+<li>Gov-Vendor-Product-Name is a new header for all connection methods</li>
+<li>Gov-Client-Device-ID must be submitted as a universally unique identifier (UUID)</li>
+<li>Gov-Client-User-Agent must be submitted as a key-value structure</li>
+<li>Clarification that Gov-Client-Multi-Factor accepts seconds and milliseconds</li>
+<li>Clarification on when to collect values for Gov-Client-Local-IPs</li>
+</ul>
+{% endraw %}
+    <p class="govuk-body"><a class="govuk-link" href="/support">Is this page not working properly?</a></p>
+  </div>
+</div>
+{% endblock %}

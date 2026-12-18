@@ -1,0 +1,90 @@
+{% extends "layouts/main.html" %}
+
+{% from "govuk/components/input/macro.njk" import govukInput %}
+{% from "govuk/components/checkboxes/macro.njk" import govukCheckboxes %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+
+{% set pageName = "Search our catalog" %}
+{% set navCurrent = "apis" %}
+{% set breadcrumbItems = [
+  { text: "Home", href: "/connect-to-our-apis" },
+  { text: "API catalog" }
+] %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-one-third">
+    <form action="/apis" method="get">
+      {{ govukInput({
+        id: "search",
+        name: "search",
+        value: search,
+        formGroup: { classes: "govuk-!-margin-bottom-7" },
+        label: { text: "Search APIs", classes: "govuk-label--s" },
+        hint: { text: "Search the API name and description" }
+      }) }}
+      <h2 class="govuk-heading-s">Filter APIs</h2>
+      <details class="govuk-details devhub-topic-filter" {% if categories.length %}open{% endif %}>
+        <summary class="govuk-details__summary">
+          <span class="govuk-details__summary-text">Categories</span>
+        </summary>
+        <div class="govuk-details__text">
+          {{ govukCheckboxes({
+            name: "category",
+            fieldset: {
+              legend: { text: "Categories", classes: "govuk-visually-hidden" }
+            },
+            items: categoryOptions
+          }) }}
+        </div>
+      </details>
+      <details class="govuk-details devhub-topic-filter" {% if tags.length %}open{% endif %}>
+        <summary class="govuk-details__summary">
+          <span class="govuk-details__summary-text">Tags</span>
+        </summary>
+        <div class="govuk-details__text">
+          {{ govukCheckboxes({
+            name: "tag",
+            fieldset: {
+              legend: { text: "Tags", classes: "govuk-visually-hidden" }
+            },
+            items: tagFilterItems
+          }) }}
+        </div>
+      </details>
+      <div class="govuk-button-group">
+        {{ govukButton({ text: "Apply filters" }) }}
+        {% if search or categories.length or tags.length %}
+          {{ govukButton({ text: "Clear filters", href: "/apis", classes: "govuk-button--secondary" }) }}
+        {% endif %}
+      </div>
+    </form>
+  </div>
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-l">Search our catalog</h1>
+    <p class="govuk-body" id="results">{{ apis.length }} {% if apis.length == 1 %}result{% else %}results{% endif %}</p>
+    {% if apis.length %}
+    <ul class="govuk-list devhub-api-list">
+      {% for api in apis %}
+        <li class="devhub-api-list__item">
+          <h2 class="govuk-heading-m"><a class="govuk-link" href="{{ api.href }}">{{ api.name }}</a></h2>
+          <p class="govuk-body">{{ api.description }}</p>
+          <ul class="govuk-list devhub-tag-list">
+            {% for tag in tagOptions %}
+              {% if tag.value in api.tags %}
+                <li><strong class="govuk-tag {{ tag.classes }}">{{ tag.text }}</strong></li>
+              {% endif %}
+            {% endfor %}
+          </ul>
+        </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+      <p class="govuk-body">No APIs match your search. Try different search terms or clear your filters.</p>
+    {% endif %}
+    <div class="govuk-inset-text">
+      For sheep movement integration guidance, see the <a class="govuk-link" href="/sheep">sheep developer guidance</a>.
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends "layouts/main.html" %}
+
+{% set pageName = "Developer Hub prototype index" %}
+
+{% block govukServiceNavigation %}{% endblock %}
+{% block beforeContent %}{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <span class="govuk-caption-xl">DEFRA Developer Hub</span>
+    <h1 class="govuk-heading-xl">Prototype index</h1>
+    <p class="govuk-body-l">Use this page to find and test iterations of the Developer Hub prototype.</p>
+
+    <div class="govuk-inset-text">
+      This is a prototype for testing and discussion. It is not a real service.
+    </div>
+  </div>
+</div>
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-three-quarters">
+    <h2 class="govuk-heading-l" id="iterations">Iterations</h2>
+    <p class="govuk-body">Review the changes, last update date and related tickets for each prototype iteration.</p>
+    <div class="govuk-table__container" role="region" aria-label="Prototype iteration history" tabindex="0">
+      <table class="govuk-table prototype-iteration-table">
+        <caption class="govuk-table__caption govuk-table__caption--m">Prototype iteration history</caption>
+        <thead class="govuk-table__head">
+          <tr class="govuk-table__row">
+            <th scope="col" class="govuk-table__header govuk-!-width-two-fifths">Iteration</th>
+            <th scope="col" class="govuk-table__header">Changes</th>
+            <th scope="col" class="govuk-table__header">Last updated</th>
+          </tr>
+        </thead>
+        <tbody class="govuk-table__body">
+          <tr class="govuk-table__row">
+            <td class="govuk-table__cell"><a class="govuk-link" href="/connect-to-our-apis">Iteration 1</a></td>
+            <td class="govuk-table__cell">Developer Hub homepage and guidance, API catalogue search and filters, account login, application submission, and Digital Waste Tracking Receipt API documentation.</td>
+            <td class="govuk-table__cell"><time datetime="2026-12-14">14 December 2026</time></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

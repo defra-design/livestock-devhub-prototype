@@ -1,0 +1,13 @@
+<nav class="govuk-grid-column-one-third devhub-sidebar" aria-label="Applications">
+  <ul class="govuk-list">
+    {% set applicationsLinks = [
+      { href: "/my-applications", text: "Your applications" },
+      { href: "/applications/before-you-register-an-application", text: "Before you register an application" },
+      { href: "/applications/how-to-develop-your-application", text: "How to develop your application" },
+      { href: "/applications/how-to-use-test-data", text: "How to use test data" }
+    ] %}
+    {% for link in applicationsLinks %}
+      <li><a class="govuk-link devhub-sidebar__link{% if applicationsCurrent == link.href %} govuk-!-font-weight-bold{% endif %}" href="{{ link.href }}"{% if applicationsCurrent == link.href %} aria-current="page"{% endif %}>{{ link.text }}</a></li>
+    {% endfor %}
+  </ul>
+</nav>

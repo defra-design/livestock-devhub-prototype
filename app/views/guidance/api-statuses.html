@@ -1,0 +1,76 @@
+{% extends "layouts/main.html" %}
+
+{% set pageName = "API statuses" %}
+{% set navCurrent = "overview" %}
+{% set guidanceCurrent = "/documentation/api-statuses" %}
+{% set breadcrumbItems = [
+  { text: "Home", href: "/connect-to-our-apis" },
+  { text: "Getting started", href: "/getting-started" },
+  { text: "API statuses" }
+] %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <nav class="govuk-grid-column-one-third devhub-sidebar" aria-label="Developer guidance">
+    <ul class="govuk-list ">
+      {% set guidanceLinks = [
+        { href: "/getting-started", text: "Getting started" },
+        { href: "/documentation/application-naming", text: "Application naming guidelines" },
+        { href: "/documentation/api-statuses", text: "API statuses" },
+        { href: "/documentation/reference-guide", text: "Reference guide" },
+        { href: "/documentation/best-practices", text: "Development practices" },
+        { href: "/documentation/fraud-prevention", text: "Send fraud prevention data" },
+        { href: "/documentation/api-authentication", text: "Authorisation" },
+        { href: "/documentation/tutorials", text: "Tutorials" },
+        { href: "/documentation/testing", text: "Testing in the sandbox" },
+        { href: "/documentation/terms-of-use", text: "Terms of use" }
+      ] %}
+      {% for link in guidanceLinks %}
+        <li><a class="govuk-link devhub-sidebar__link" href="{{ link.href }}"{% if guidanceCurrent == link.href %} aria-current="page"{% endif %}>{{ link.text }}</a></li>
+      {% endfor %}
+    </ul>
+  </nav>
+  <div class="govuk-grid-column-two-thirds" id="top">
+   
+{% raw %}
+<h1 class="govuk-heading-l">API statuses</h1>
+
+
+        <p class="govuk-body">Our APIs are publicly documented and available for you to use. In some cases, you may need to request access before you can use an API. Access approval depends on the API type, and we may ask for additional information to support your request.</p>
+
+        <p class="govuk-body">We release different versions of APIs as they’re developed and updated.</p>
+
+        <p class="govuk-body">We give each API version a status to explain who can use it, and what you can expect from it.</p>
+
+
+        <h2 class="govuk-heading-m">Status meanings</h2>
+        <h3 id="alpha" class="govuk-heading-s">Alpha</h3>
+
+        <p class="govuk-body">This version is being developed. You cannot subscribe to it yet, but you can read documentation and provide feedback before it’s released.</p>
+
+        <h3 id="beta" class="govuk-heading-s">Beta</h3>
+
+        <p class="govuk-body">This version is available for use. Some versions stay in beta for a long time.</p>
+
+        <p class="govuk-body">Changes might be made that are either:</p>
+
+        <ul class="govuk-list govuk-list--bullet">
+            <li>backwards-compatible, meaning they will not break your integration with the API</li>
+            <li>breaking changes that will break your integration with the API</li>
+        </ul>
+        <p class="govuk-body">If breaking changes are made, you’ll need to update your application to integrate with the API again.</p>
+
+        <p class="govuk-body">Subscribe to emails about the API to get information about changes.</p>
+
+        <h3 id="stable" class="govuk-heading-s">Stable</h3>
+
+        <p class="govuk-body">This version is available for use. It may be updated, but any changes should not break your integration with the API.</p>
+
+        <h3 id="deprecated" class="govuk-heading-s">Deprecated</h3>
+
+        <p class="govuk-body">This version has been replaced and will be removed. You should use the latest version of the API instead.</p>
+{% endraw %}
+    <p class="govuk-body"><a class="govuk-link" href="/support">Is this page not working properly?</a></p>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,64 @@
+{% extends "layouts/main.html" %}
+
+{% set pageName = "If your software doesn\u2019t meet our terms of use" %}
+{% set navCurrent = "overview" %}
+{% set guidanceCurrent = "/documentation/terms-of-use" %}
+{% set breadcrumbItems = [
+  { text: "Home", href: "/connect-to-our-apis" },
+  { text: "Getting started", href: "/getting-started" },
+  { text: "If your software doesn\u2019t meet our terms of use" }
+] %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <nav class="govuk-grid-column-one-third devhub-sidebar" aria-label="Developer guidance">
+    <ul class="govuk-list ">
+      {% set guidanceLinks = [
+        { href: "/getting-started", text: "Getting started" },
+        { href: "/documentation/application-naming", text: "Application naming guidelines" },
+        { href: "/documentation/api-statuses", text: "API statuses" },
+        { href: "/documentation/reference-guide", text: "Reference guide" },
+        { href: "/documentation/best-practices", text: "Development practices" },
+        { href: "/documentation/fraud-prevention", text: "Send fraud prevention data" },
+        { href: "/documentation/api-authentication", text: "Authorisation" },
+        { href: "/documentation/tutorials", text: "Tutorials" },
+        { href: "/documentation/testing", text: "Testing in the sandbox" },
+        { href: "/documentation/terms-of-use", text: "Terms of use" }
+      ] %}
+      {% for link in guidanceLinks %}
+        <li><a class="govuk-link devhub-sidebar__link" href="{{ link.href }}"{% if guidanceCurrent == link.href %} aria-current="page"{% endif %}>{{ link.text }}</a></li>
+      {% endfor %}
+    </ul>
+  </nav>
+  <div class="govuk-grid-column-two-thirds" id="top">
+   
+{% raw %}
+<div class="govuk-grid-column-full">
+  <span class="govuk-caption-l">Terms of use</span>
+  <h1 class="govuk-heading-l">If your software doesn’t meet our terms of use</h1>
+
+  <ol class="govuk-list govuk-list--number">
+    <li>We will contact you if your software does not meet our terms of use.</li>
+    <li>We will work with you so that your software meets our terms of use.</li>
+    <li>You will have the opportunity to make changes.</li>
+    <li>We will contact the responsible individual for your application if you do not make changes so that your software meets our terms of use.</li>
+    <li>If your software fails to meet our terms of use, we will remove access to APIs your software uses temporarily or permanently.</li>
+  </ol>
+
+  <div class="govuk-inset-text">
+    We reserve the right to remove or revoke your access to the Developer Hub and its APIs temporarily or permanently. Persistent non‑compliance with the Developer Hub terms of use may also result in the rejection of further production credential requests.
+  </div>
+
+  <hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
+
+  <ul class="govuk-list">
+    <li><a class="govuk-link govuk-link--no-visited-state" href="/documentation/terms-of-use/what-you-can-expect-from-us">What you can expect from us</a></li>
+    <li><a class="govuk-link govuk-link--no-visited-state" href="/documentation/terms-of-use">Terms of use main page</a></li>
+  </ul>
+
+</div>
+{% endraw %}
+    <p class="govuk-body"><a class="govuk-link" href="/support">Is this page not working properly?</a></p>
+  </div>
+</div>
+{% endblock %}

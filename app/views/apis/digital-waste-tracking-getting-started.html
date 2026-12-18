@@ -1,0 +1,53 @@
+{% extends "layouts/main.html" %}
+
+{% set pageName = "Getting started with the Receipt API" %}
+{% set navCurrent = "apis" %}
+{% set breadcrumbItems = [
+  { text: "Home", href: "/connect-to-our-apis" },
+  { text: "API documentation", href: "/apis" },
+  { text: "Digital Waste Tracking Receipt API", href: "/apis/digital-waste-tracking-receipt" },
+  { text: "Getting started" }
+] %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <nav class="govuk-grid-column-one-third devhub-sidebar" aria-label="Getting started sections">
+    <ul class="govuk-list">
+      <li><a class="govuk-link devhub-sidebar__link" href="#register">Register</a></li>
+      <li><a class="govuk-link devhub-sidebar__link" href="#test">Build and test your integration</a></li>
+      <li><a class="govuk-link devhub-sidebar__link" href="#production">Connect to production</a></li>
+      <li><a class="govuk-link devhub-sidebar__link" href="#support">Get support</a></li>
+    </ul>
+  </nav>
+  <div class="govuk-grid-column-two-thirds">
+    <span class="govuk-caption-xl">Digital Waste Tracking Receipt API</span>
+    <h1 class="govuk-heading-xl">Getting started</h1>
+    <p class="govuk-body-l">Register, test and connect your software to the Receipt of Waste API.</p>
+
+    <h2 class="govuk-heading-l" id="register">Register</h2>
+    <p class="govuk-body">Software providers and waste receivers need to register for the service and accept the API terms of service.</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li><a class="govuk-link" href="https://defragroup.eu.qualtrics.com/jfe/form/SV_8Bpqs5H0nP7jW9U">Register for the Receipt of Waste API service</a></li>
+      <li><a class="govuk-link" href="https://defra.github.io/waste-tracking-service/production/api-terms-of-service/">Read the API terms of service</a></li>
+    </ul>
+    <p class="govuk-body">After registration, the Digital Waste Tracking team provides software developers with a client ID and client secret for the test environment.</p>
+
+    <h2 class="govuk-heading-l" id="test">Build and test your integration</h2>
+    <ol class="govuk-list govuk-list--number">
+      <li>Use your test credentials to obtain an OAuth bearer token. You also need a dummy API code to test submissions.</li>
+      <li>Build your integration using the <a class="govuk-link" href="/apis/digital-waste-tracking-receipt#openapi">OpenAPI definition</a> and the external test environment at <code class="devhub-api-url">https://waste-tracking.integration.api.defra.gov.uk</code>.</li>
+      <li>Run the production approval test scenarios and check the status and message for each result.</li>
+      <li>Assess your results, self-certify that your software meets the requirements, and contact the Digital Waste Tracking team to request production credentials.</li>
+    </ol>
+    <p class="govuk-body">Keep test credentials separate from production credentials. Reference data endpoints can provide the codes needed for submissions.</p>
+
+    <h2 class="govuk-heading-l" id="production">Connect to production</h2>
+    <p class="govuk-body">Once the terms have been agreed, the Digital Waste Tracking team issues production credentials. Use the production API code supplied for the waste organisation reporting each movement.</p>
+    <p class="govuk-body">The production environment is <code class="devhub-api-url">https://waste-tracking.api.defra.gov.uk</code>.</p>
+
+    <h2 class="govuk-heading-l" id="support">Get support</h2>
+    <p class="govuk-body">Email the Receipt of Waste API support team at <a class="govuk-link" href="mailto:WasteTracking_Developers@defra.gov.uk">WasteTracking_Developers@defra.gov.uk</a>.</p>
+    <p class="govuk-body"><a class="govuk-link" href="/apis/digital-waste-tracking-receipt">Back to the Receipt API documentation</a></p>
+  </div>
+</div>
+{% endblock %}

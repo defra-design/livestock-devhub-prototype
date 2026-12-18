@@ -1,0 +1,23 @@
+{% extends "layouts/main.html" %}
+
+{% set pageName = "Register an Animal API" %}
+{% set navCurrent = "apis" %}
+{% set breadcrumbItems = [
+  { text: "Home", href: "/connect-to-our-apis" },
+  { text: "API documentation", href: "/apis" },
+  { text: "Register an Animal API" }
+] %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <span class="govuk-caption-xl">Livestock API</span>
+    <h1 class="govuk-heading-xl">Register an Animal API</h1>
+    <p class="govuk-body-l">Documentation for registering an animal with the Livestock Information Service.</p>
+
+    <h2 class="govuk-heading-l" id="overview">Overview</h2>
+    <p class="govuk-body">Detailed endpoint, request and response documentation for this API has not yet been added.</p>
+    <p class="govuk-body"><a class="govuk-link" href="/apis">Back to API documentation</a></p>
+  </div>
+</div>
+{% endblock %}

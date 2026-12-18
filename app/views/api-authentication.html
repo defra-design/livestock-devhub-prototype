@@ -1,0 +1,89 @@
+{% extends "layouts/main.html" %}
+
+{% set pageName = "Authorisation" %}
+{% set navCurrent = "overview" %}
+{% set guidanceCurrent = "/documentation/api-authentication" %}
+{% set breadcrumbItems = [
+  { text: "Home", href: "/connect-to-our-apis" },
+  { text: "Getting started", href: "/getting-started" },
+  { text: "Authorisation" }
+] %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <nav class="govuk-grid-column-one-third devhub-sidebar" aria-label="Developer guidance">
+    <ul class="govuk-list ">
+      {% set guidanceLinks = [
+        { href: "/getting-started", text: "Getting started" },
+        { href: "/documentation/application-naming", text: "Application naming guidelines" },
+        { href: "/documentation/api-statuses", text: "API statuses" },
+        { href: "/documentation/reference-guide", text: "Reference guide" },
+        { href: "/documentation/best-practices", text: "Development practices" },
+        { href: "/documentation/fraud-prevention", text: "Send fraud prevention data" },
+        { href: "/documentation/api-authentication", text: "Authorisation" },
+        { href: "/documentation/tutorials", text: "Tutorials" },
+        { href: "/documentation/testing", text: "Testing in the sandbox" },
+        { href: "/documentation/terms-of-use", text: "Terms of use" }
+      ] %}
+      {% for link in guidanceLinks %}
+        <li><a class="govuk-link devhub-sidebar__link" href="{{ link.href }}"{% if guidanceCurrent == link.href %} aria-current="page"{% endif %}>{{ link.text }}</a></li>
+      {% endfor %}
+    </ul>
+  </nav>
+  <div class="govuk-grid-column-two-thirds" id="top">
+   
+{% raw %}
+<h1 class="govuk-heading-l">Authorisation</h1>
+
+
+
+        <hr class="govuk-section-break govuk-section-break--m govuk-section-break--visible" aria-hidden="true">
+
+        <section id="introduction">
+
+            <h2 class="govuk-heading-m">Introduction</h2>
+
+            <p class="govuk-body">Our APIs use three types of endpoints. Each type has its own access level, authorisation token and authorisation process. The type you use depends on the data the endpoint provides.</p>
+
+            <h2 class="govuk-heading-m">Endpoint types and tokens</h2>
+
+            <p class="govuk-body">Use the table to identify the correct token for each endpoint access type.</p>
+
+            <table class="govuk-table">
+                <caption class="visually-hidden">Endpoint types and their required tokens</caption>
+                <thead class="govuk-table__head">
+                    <tr class="govuk-table__row">
+                        <th scope="col" class="govuk-table__header">Endpoint access level</th>
+                        <th scope="col" class="govuk-table__header">Required authorisation token</th>
+                    </tr>
+                </thead>
+                <tbody class="govuk-table__body">
+                    <tr class="govuk-table__row">
+                        <td class="govuk-table__cell"><a class="govuk-link" href="/documentation/authorisation/open-access-endpoints">Open access</a></td>
+                        <td class="govuk-table__cell">No token</td>
+                    </tr>
+                    <tr class="govuk-table__row">
+                        <td class="govuk-table__cell"><a class="govuk-link" href="/documentation/authorisation/application-restricted-endpoints">Application-restricted</a></td>
+                        <td class="govuk-table__cell">
+                            OAuth 2.0 <code class="code--slim">access_token</code><br>
+                            Generated using <span>OAuth 2.0 Client Credentials Grant</span>
+                            <br>
+                            <br>
+                            Using <code class="code--slim">server_token</code> is now deprecated.
+                        </td>
+                    </tr>
+                    <tr class="govuk-table__row">
+                        <td class="govuk-table__cell"><a class="govuk-link" href="/documentation/authorisation/user-restricted-endpoints">User-restricted</a></td>
+                        <td class="govuk-table__cell">
+                            OAuth 2.0 <code class="code--slim">access_token</code><br>
+                            Generated using <span>OAuth 2.0 Authorization Code Grant</span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+{% endraw %}
+    <p class="govuk-body"><a class="govuk-link" href="/support">Is this page not working properly?</a></p>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,161 @@
+//
+// For guidance on how to add CSS and SCSS see:
+// https://prototype-kit.service.gov.uk/adding-css-javascript-and-images/
+// 
+
+// Add extra styles here
+
+.app-hero {
+  color: #ffffff;
+  isolation: isolate;
+  padding: 2rem 0;
+  position: relative;
+}
+
+.app-hero::before {
+  background-color: #1d70b8;
+  content: "";
+  inset: 0 auto 0 50%;
+  position: absolute;
+  transform: translateX(-50%);
+  width: 100vw;
+  z-index: -1;
+}
+
+.app-hero .govuk-caption-xl,
+.app-hero .govuk-heading-xl,
+.app-hero .govuk-body,
+.app-hero .govuk-body-l {
+  color: #ffffff;
+}
+
+.app-hero .govuk-link,
+.app-hero .govuk-link:visited {
+  color: #ffffff;
+}
+
+.app-hero .govuk-link:hover {
+  color: #d2e2f1;
+}
+
+.app-hero .govuk-button--start {
+  background-color: #ffffff;
+  box-shadow: 0 2px 0 #003078;
+  color: #1d70b8;
+}
+
+.app-hero .govuk-button--start:hover,
+.app-hero .govuk-button--start:active {
+  background-color: #f3f2f1;
+}
+
+.devhub-sidebar {
+  border-right: 1px solid #b1b4b6;
+  position: sticky;
+  top: 1rem;
+}
+
+.devhub-sidebar__link {
+  display: block;
+  padding: 0.5rem 0.75rem;
+  text-decoration: none;
+}
+
+.devhub-sidebar__link:hover {
+  background-color: #f3f2f1;
+}
+
+.devhub-api-list {
+  border-top: 1px solid #b1b4b6;
+  margin-top: 0;
+  padding-top: 1.5rem;
+}
+
+.devhub-api-list__item {
+  border-bottom: 1px solid #b1b4b6;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.5rem;
+}
+
+.devhub-tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0;
+}
+
+.devhub-tag-list li {
+  margin-bottom: 0;
+}
+
+.devhub-topic-filter {
+  border-bottom: 1px solid #b1b4b6;
+  padding-bottom: 10px;
+}
+
+.govuk-details.devhub-topic-filter .govuk-details__summary::before,
+.govuk-details.devhub-topic-filter[open] .govuk-details__summary::before {
+  background: transparent;
+  border: solid #0b0c0c;
+  border-width: 0 2px 2px 0;
+  clip-path: none;
+  height: 8px;
+  left: 3px;
+  transform: rotate(45deg);
+  width: 8px;
+}
+
+.govuk-details.devhub-topic-filter[open] .govuk-details__summary::before {
+  transform: rotate(225deg);
+}
+
+.devhub-topic-filter .govuk-details__summary-text {
+  text-decoration: none;
+}
+
+.devhub-topic-filter .govuk-details__text {
+  border-left: 0;
+  padding-left: 0;
+}
+
+.govuk-table__container {
+  overflow-x: auto;
+}
+
+.prototype-iteration-table .govuk-table__cell:first-child {
+  white-space: nowrap;
+}
+
+.devhub-api-url {
+  overflow-wrap: anywhere;
+}
+
+.devhub-code-example {
+  background-color: #f3f2f1;
+  border-left: 4px solid #b1b4b6;
+  overflow-x: auto;
+  padding: 1rem;
+}
+
+@media (min-width: 40.0526em) {
+  .devhub-code-reference-nav {
+    max-height: calc(100vh - 2rem);
+    overflow-y: auto;
+  }
+}
+
+@media (max-width: 40.0525em) {
+  .devhub-sidebar {
+    border-bottom: 1px solid #b1b4b6;
+    border-right: 0;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    position: static;
+  }
+}
+
+.devhub-chat {
+  border-top: 1px solid #b1b4b6;
+  margin-top: 2.5rem;
+  padding-top: 2rem;
+}

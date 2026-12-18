@@ -1,0 +1,81 @@
+{% extends "layouts/main.html" %}
+
+{% set pageName = "Getting started" %}
+{% set navCurrent = "overview" %}
+{% set guidanceCurrent = "/getting-started" %}
+{% set breadcrumbItems = [
+  { text: "Home", href: "/connect-to-our-apis" },
+  { text: "Getting started" }
+] %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <nav class="govuk-grid-column-one-third devhub-sidebar" aria-label="Developer guidance">
+    <ul class="govuk-list ">
+      {% set guidanceLinks = [
+        { href: "/getting-started", text: "Getting started" },
+        { href: "/documentation/application-naming", text: "Application naming guidelines" },
+        { href: "/documentation/api-statuses", text: "API statuses" },
+        { href: "/documentation/reference-guide", text: "Reference guide" },
+        { href: "/documentation/best-practices", text: "Development practices" },
+        { href: "/documentation/fraud-prevention", text: "Send fraud prevention data" },
+        { href: "/documentation/api-authentication", text: "Authorisation" },
+        { href: "/documentation/tutorials", text: "Tutorials" },
+        { href: "/documentation/testing", text: "Testing in the sandbox" },
+        { href: "/documentation/terms-of-use", text: "Terms of use" }
+      ] %}
+      {% for link in guidanceLinks %}
+        <li><a class="govuk-link devhub-sidebar__link" href="{{ link.href }}"{% if guidanceCurrent == link.href %} aria-current="page"{% endif %}>{{ link.text }}</a></li>
+      {% endfor %}
+    </ul>
+  </nav>
+  <div class="govuk-grid-column-two-thirds" id="top">
+   
+{% raw %}
+<h1 class="govuk-heading-l">Getting started</h1>
+
+    <section id="before-start">
+        <h2 class="govuk-heading-m">1. Before you start</h2>
+        <p class="govuk-body">Find out which <a class="govuk-link" href="/apis">APIs are available on the Developer Hub</a>.</p>
+        <p class="govuk-body"><a class="govuk-link" href="/documentation/terms-of-use">Check our terms of use</a>.</p>
+        <p class="govuk-body"><a class="govuk-link" href="/documentation/api-authentication">Read up on authorisation</a>,
+        especially the <span>OAuth 2.0 specification (opens in a new tab)</span>.</p>
+    </section>
+
+    <section id="register_account">
+        <h2 class="govuk-heading-m">2. Register for a developer account</h2>
+        <p class="govuk-body"><a class="govuk-link" href="/my-account">Register for an account</a>, activate it by email and sign in.</p>
+    </section>
+
+    <section id="test_app">
+        <h2 class="govuk-heading-m">3. Start using our APIs</h2>
+        <p class="govuk-body">To use our APIs you need to:</p>
+        <ul class="govuk-list govuk-list--bullet">
+            <li><a class="govuk-link" href="/my-account">create an application</a> in our test environment called the sandbox</li>
+            <li>choose which APIs you want to use</li>
+            <li>get credentials to use our APIs</li>
+            <li>test your software integrates with our APIs</li>
+        </ul>
+    </section>
+
+    <section id="apply_for_production">
+        <h2 class="govuk-heading-m">4. Apply to go live on the Developer Hub</h2>
+        <p class="govuk-body">Use the Developer Hub to:</p>
+            <ul class="govuk-list govuk-list--bullet">
+                <li>add your production application</li>
+                <li>subscribe it to the APIs you want to integrate with</li>
+                <li>apply for production credentials and <a class="govuk-link" href="/documentation/terms-of-use">agree to our terms of use</a></li>
+            </ul>
+        <p class="govuk-body">We'll check your application, which takes up to 10 working days.</p>
+    </section>
+
+    <section id="use_secure_data">
+        <h2 class="govuk-heading-m">5. Start using secure data</h2>
+        <p class="govuk-body">If your request for production access is successful, you can generate credentials and start using APIs with secure data.
+        </p>
+    </section>
+{% endraw %}
+    <p class="govuk-body"><a class="govuk-link" href="/support">Is this page not working properly?</a></p>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,51 @@
+{% extends "layouts/main.html" %}
+
+{% from "govuk/components/warning-text/macro.njk" import govukWarningText %}
+{% from "govuk/components/textarea/macro.njk" import govukTextarea %}
+
+{% set pageName = "Support" %}
+{% set navCurrent = "support" %}
+{% set breadcrumbItems = [
+  { text: "Home", href: "/connect-to-our-apis" },
+  { text: "Support" }
+] %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-xl">Support</h1>
+    <p class="govuk-body-l">Contact the Livestock Information developer support team about accounts, applications or APIs.</p>
+    <p class="govuk-body">Email <a class="govuk-link" href="mailto:devsupport@livestockinformation.org.uk">devsupport@livestockinformation.org.uk</a>. The team aims to respond within 2 working days.</p>
+    <p class="govuk-body">When reporting an API issue, include enough detail to help support investigate it. Do not send passwords, client secrets or other credentials by email.</p>
+
+    <section class="devhub-chat" aria-labelledby="chat-heading">
+      <h2 class="govuk-heading-l" id="chat-heading">Ask the Developer Hub assistant</h2>
+      <strong class="govuk-tag govuk-tag--yellow govuk-!-margin-bottom-4">Experimental</strong>
+      <form id="chat-form" novalidate>
+       {{ govukWarningText({
+        text: "Do not include personal information, passwords or client secrets. Answers may be wrong, so check the guidance before you rely on them.",
+        iconFallbackText: "Warning"
+      }) }}
+        {{ govukTextarea({
+          id: "chat-message",
+          name: "chatMessage",
+          rows: 3,
+          label: { text: "Ask the assistant", classes: "govuk-label--s" },
+          hint: { text: "Ask a question about the Developer Hub or its APIs." }
+        }) }}
+        <button type="submit" class="govuk-button" data-module="govuk-button">Send</button>
+      </form>
+    </section>
+  </div>
+
+  <aside class="govuk-grid-column-one-third" aria-labelledby="useful-guidance-heading">
+    <h2 class="govuk-heading-m" id="useful-guidance-heading">Useful guidance</h2>
+    <ul class="govuk-list">
+      <li><a class="govuk-link" href="/getting-started">Using the Developer Hub</a></li>
+      <li><a class="govuk-link" href="/apis">CLA API documentation</a></li>
+      <li><a class="govuk-link" href="/documentation/api-authentication">API authentication</a></li>
+      <li><a class="govuk-link" href="/documentation/best-practices">Best practices</a></li>
+    </ul>
+  </aside>
+</div>
+{% endblock %}

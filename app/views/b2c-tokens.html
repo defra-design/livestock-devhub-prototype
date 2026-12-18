@@ -1,0 +1,46 @@
+{% extends "layouts/main.html" %}
+
+{% set pageName = "B2C tokens" %}
+{% set navCurrent = "sheep" %}
+{% set breadcrumbItems = [
+  { text: "Home", href: "/connect-to-our-apis" },
+  { text: "Sheep", href: "/sheep" },
+  { text: "B2C tokens" }
+] %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-xl">B2C tokens</h1>
+    <p class="govuk-body-l">The Livestock identity platform uses JSON Web Tokens (JWTs) with OAuth 2.0 and OpenID Connect.</p>
+
+    <h2 class="govuk-heading-l">Token types</h2>
+    <dl class="govuk-summary-list">
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Access token</dt>
+        <dd class="govuk-summary-list__value">Contains claims used to identify permissions for Livestock APIs.</dd>
+      </div>
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">ID token</dt>
+        <dd class="govuk-summary-list__value">Contains claims used to identify a user in a Livestock application.</dd>
+      </div>
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Refresh token</dt>
+        <dd class="govuk-summary-list__value">Can be used to obtain new tokens without immediately asking the user to sign in again.</dd>
+      </div>
+    </dl>
+
+    <h2 class="govuk-heading-l">Token lifetimes</h2>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>Access tokens are valid for 60 minutes.</li>
+      <li>A refresh token can be used for up to 90 days to obtain a new access token.</li>
+      <li>After 180 days, the user must authenticate again, regardless of the latest refresh token.</li>
+      <li>For single-page applications using authorisation code flow with PKCE, refresh tokens have a 24-hour lifetime.</li>
+    </ul>
+
+    <h2 class="govuk-heading-l">Recommendations</h2>
+    <p class="govuk-body">Use MSAL to manage authentication and token acquisition. Protect tokens as credentials, store them securely and do not expose them in logs or source code.</p>
+    <p class="govuk-body"><a class="govuk-link" href="/documentation/api-authentication">Read the API authentication guidance</a></p>
+  </div>
+</div>
+{% endblock %}

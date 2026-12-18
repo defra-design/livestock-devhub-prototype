@@ -1,0 +1,60 @@
+{% extends "layouts/main.html" %}
+
+{% set pageName = "What you can expect from us" %}
+{% set navCurrent = "overview" %}
+{% set guidanceCurrent = "/documentation/terms-of-use" %}
+{% set breadcrumbItems = [
+  { text: "Home", href: "/connect-to-our-apis" },
+  { text: "Getting started", href: "/getting-started" },
+  { text: "What you can expect from us" }
+] %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <nav class="govuk-grid-column-one-third devhub-sidebar" aria-label="Developer guidance">
+    <ul class="govuk-list ">
+      {% set guidanceLinks = [
+        { href: "/getting-started", text: "Getting started" },
+        { href: "/documentation/application-naming", text: "Application naming guidelines" },
+        { href: "/documentation/api-statuses", text: "API statuses" },
+        { href: "/documentation/reference-guide", text: "Reference guide" },
+        { href: "/documentation/best-practices", text: "Development practices" },
+        { href: "/documentation/fraud-prevention", text: "Send fraud prevention data" },
+        { href: "/documentation/api-authentication", text: "Authorisation" },
+        { href: "/documentation/tutorials", text: "Tutorials" },
+        { href: "/documentation/testing", text: "Testing in the sandbox" },
+        { href: "/documentation/terms-of-use", text: "Terms of use" }
+      ] %}
+      {% for link in guidanceLinks %}
+        <li><a class="govuk-link devhub-sidebar__link" href="{{ link.href }}"{% if guidanceCurrent == link.href %} aria-current="page"{% endif %}>{{ link.text }}</a></li>
+      {% endfor %}
+    </ul>
+  </nav>
+  <div class="govuk-grid-column-two-thirds" id="top">
+   
+{% raw %}
+<div class="govuk-grid-column-full">
+    <span class="govuk-caption-l">Terms of use</span>
+    <h1 class="govuk-heading-l">What you can expect from us</h1>
+
+    <p class="govuk-body">We will:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>give you at least 6 months’ notice of changes affecting any stable APIs</li>
+      <li>make sure any minor changes made to stable APIs are backwards compatible</li>
+      <li>provide reasonable notice of changes affecting beta APIs, which can change fairly frequently</li>
+      <li>warn you before we retire an API</li>
+      <li>provide a robust test environment</li>
+    </ul>
+
+    <hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
+
+    <ul class="govuk-list">
+      <li><a class="govuk-link govuk-link--no-visited-state" href="/documentation/terms-of-use/not-meeting-terms-of-use">Not meeting our terms of use</a></li>
+      <li><a class="govuk-link govuk-link--no-visited-state" href="/documentation/terms-of-use">Terms of use main page</a></li>
+    </ul>
+  </div>
+{% endraw %}
+    <p class="govuk-body"><a class="govuk-link" href="/support">Is this page not working properly?</a></p>
+  </div>
+</div>
+{% endblock %}
