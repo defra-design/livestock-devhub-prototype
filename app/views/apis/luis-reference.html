@@ -1,0 +1,127 @@
+{% extends "layouts/luis.html" %}
+
+{% macro schemaType(schema) %}
+  {% if schema["$ref"] %}
+    <a class="govuk-link devhub-api-url" href="#model-{{ schema['$ref'] | replace('#/components/schemas/', '') }}">{{ schema["$ref"] | replace("#/components/schemas/", "") }}</a>
+  {% elif schema.allOf %}
+    {% for item in schema.allOf %}{{ schemaType(item) }}{% if not loop.last %}, {% endif %}{% endfor %}
+  {% elif schema.type == "array" %}
+    array of {{ schemaType(schema.items) }}
+  {% else %}
+    {{ schema.type or "object" }}{% if schema.format %} ({{ schema.format }}){% endif %}
+  {% endif %}
+  {% if schema.nullable %}, nullable{% endif %}
+{% endmacro %}
+
+{% macro operationRow(item) %}
+  <li class="devhub-luis-operation-row">
+    <strong class="devhub-luis-method devhub-luis-method--{{ item.method }}">{{ item.method | upper }}</strong>
+    <a class="govuk-link govuk-link--no-visited-state devhub-api-url" href="#{{ item.id }}">{{ item.path }}</a>
+  </li>
+{% endmacro %}
+
+{% block luisContent %}
+  <span class="govuk-caption-l">LUIS API reference</span>
+  <h1 class="govuk-heading-l">{{ luisTitle }}</h1>
+  <section class="devhub-luis-panel" aria-labelledby="operations-heading">
+    <h2 class="govuk-heading-m devhub-luis-panel__heading" id="operations-heading">Operations</h2>
+    <div class="devhub-luis-panel__content">
+      <ul class="govuk-list devhub-luis-operation-list">
+        {% for item in operations %}
+          {% if loop.index <= 8 %}{{ operationRow(item) }}{% endif %}
+        {% endfor %}
+      </ul>
+      {% if operations.length > 8 %}
+        <details class="govuk-details devhub-luis-more">
+          <summary class="govuk-details__summary"><span class="govuk-details__summary-text">Show {{ operations.length - 8 }} more operations</span></summary>
+          <div class="govuk-details__text">
+            <ul class="govuk-list devhub-luis-operation-list">
+              {% for item in operations %}
+                {% if loop.index > 8 %}{{ operationRow(item) }}{% endif %}
+              {% endfor %}
+            </ul>
+          </div>
+        </details>
+      {% endif %}
+    </div>
+  </section>
+  {% for item in operations %}
+    <section class="govuk-!-margin-bottom-9" id="{{ item.id }}">
+      <h2 class="govuk-heading-m"><span class="govuk-tag govuk-tag--blue">{{ item.method | upper }}</span> <code class="devhub-api-url">{{ item.path }}</code></h2>
+      {% if item.operation.summary %}<p class="govuk-body">{{ item.operation.summary }}</p>{% endif %}
+      {% if item.operation.description %}<p class="govuk-body">{{ item.operation.description }}</p>{% endif %}
+      <h3 class="govuk-heading-s">Request</h3>
+      <p class="govuk-body">Security: <a class="govuk-link" href="/apis/luis/guides/authentication">Bearer</a></p>
+      <section class="devhub-luis-panel devhub-luis-request" aria-label="{{ item.method | upper }} {{ item.path }} request example">
+        <div class="devhub-luis-panel__heading devhub-luis-request__heading">
+          <span><strong class="devhub-luis-method devhub-luis-method--{{ item.method }}">{{ item.method | upper }}</strong> <span class="devhub-api-url">{{ item.path }}</span></span>
+          <strong>curl</strong>
+        </div>
+        <div class="devhub-luis-panel__content">
+          {% if item.exampleBody %}
+            <p class="govuk-body devhub-luis-request__type">application/json</p>
+          {% endif %}
+          <pre class="devhub-luis-request__code"><code><span class="devhub-luis-code-command">curl</span> <span class="devhub-luis-code-option">-i -X</span> {{ item.method | upper }} \
+  'https://&lt;base-url&gt;{{ item.path }}' \
+  <span class="devhub-luis-code-option">-H</span> <span class="devhub-luis-code-string">'Authorization: Bearer &lt;token&gt;'</span>{% if item.exampleBody %} \
+  <span class="devhub-luis-code-option">-H</span> <span class="devhub-luis-code-string">'Content-Type: application/json'</span> \
+  <span class="devhub-luis-code-option">-d</span> '{{ item.exampleBody | dump(2) }}'{% endif %}</code></pre>
+        </div>
+        <p class="govuk-body-s devhub-luis-request__footer">Replace the base URL{% if item.operation.parameters %} and parameter values{% endif %} with those for your environment. Use your own token.</p>
+      </section>
+      {% if item.operation.parameters %}
+        <table class="govuk-table">
+          <caption class="govuk-table__caption govuk-table__caption--s">Parameters</caption>
+          <thead class="govuk-table__head"><tr class="govuk-table__row"><th class="govuk-table__header" scope="col">Name</th><th class="govuk-table__header" scope="col">Location</th><th class="govuk-table__header" scope="col">Type</th></tr></thead>
+          <tbody class="govuk-table__body">
+            {% for parameter in item.operation.parameters %}
+              <tr class="govuk-table__row">
+                <th class="govuk-table__header" scope="row"><code>{{ parameter.name }}</code>{% if parameter.required %} (required){% endif %}{% if parameter.description %}<p class="govuk-body">{{ parameter.description }}</p>{% endif %}</th>
+                <td class="govuk-table__cell">{{ parameter.in }}</td>
+                <td class="govuk-table__cell">{{ schemaType(parameter.schema) }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      {% endif %}
+      {% if item.operation.requestBody %}
+        <h4 class="govuk-heading-s">Body{% if item.operation.requestBody.required %} (required){% endif %}</h4>
+        {% for mediaType, content in item.operation.requestBody.content %}
+          <p class="govuk-body"><code>{{ mediaType }}</code>: {{ schemaType(content.schema) }}</p>
+        {% endfor %}
+      {% endif %}
+      <h3 class="govuk-heading-s">Responses</h3>
+      {% for status, response in item.operation.responses %}
+        <h4 class="govuk-heading-s">{{ status }}: {{ response.description }}</h4>
+        {% for mediaType, content in response.content %}
+          <p class="govuk-body"><code>{{ mediaType }}</code>: {{ schemaType(content.schema) }}</p>
+        {% endfor %}
+      {% endfor %}
+    </section>
+  {% endfor %}
+  <h2 class="govuk-heading-m" id="models">Data models</h2>
+  {% for name, schema in schemas %}
+    <details class="govuk-details">
+      <summary class="govuk-details__summary"><span class="govuk-details__summary-text">{{ name }}</span></summary>
+      <div class="govuk-details__text" id="model-{{ name }}">
+        {% if schema.properties %}
+          <table class="govuk-table">
+            <thead class="govuk-table__head"><tr class="govuk-table__row"><th class="govuk-table__header" scope="col">Property</th><th class="govuk-table__header" scope="col">Type</th></tr></thead>
+            <tbody class="govuk-table__body">
+              {% for property, definition in schema.properties %}
+                <tr class="govuk-table__row">
+                  <th class="govuk-table__header" scope="row"><code>{{ property }}</code>{% if schema.required and property in schema.required %} (required){% endif %}</th>
+                  <td class="govuk-table__cell">{{ schemaType(definition) }}{% if definition.description %}<p class="govuk-body">{{ definition.description }}</p>{% endif %}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        {% endif %}
+        <details class="govuk-details">
+          <summary class="govuk-details__summary"><span class="govuk-details__summary-text">Full schema (JSON)</span></summary>
+          <div class="govuk-details__text"><pre class="govuk-body devhub-code-example"><code>{{ schema | dump(2) }}</code></pre></div>
+        </details>
+      </div>
+    </details>
+  {% endfor %}
+{% endblock %}

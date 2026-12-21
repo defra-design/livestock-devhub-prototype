@@ -1,0 +1,53 @@
+{% extends "layouts/main.html" %}
+
+{% set pageName = luisTitle %}
+{% set navCurrent = "apis" %}
+{% set breadcrumbItems = [
+  { text: "Home", href: "/connect-to-our-apis" },
+  { text: "API documentation", href: "/apis" },
+  { text: "LUIS Overview", href: "/apis/luis" } if luisPage != "overview",
+  { text: luisTitle }
+] %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <nav class="govuk-grid-column-one-third devhub-sidebar devhub-code-reference-nav devhub-luis-nav" aria-label="LUIS API navigation">
+    <div class="govuk-form-group">
+      <label class="govuk-label govuk-label--s" for="luis-version">Version</label>
+      <select class="govuk-select" id="luis-version" name="version">
+        <option value="{{ luisVersion }}">Version {{ luisVersion }}</option>
+      </select>
+    </div>
+    <ul class="govuk-list">
+      <li><a class="govuk-link devhub-sidebar__link" href="/apis/luis"{% if luisPage == "overview" %} aria-current="page"{% endif %}>Overview</a></li>
+    </ul>
+    <h2 class="govuk-heading-s">Guides</h2>
+    <ul class="govuk-list">
+      <li><a class="govuk-link" href="/apis/luis/guides/getting-started"{% if luisPage == "getting-started" %} aria-current="page"{% endif %}>Getting started</a></li>
+      <li><a class="govuk-link" href="/apis/luis/guides/authentication"{% if luisPage == "authentication" %} aria-current="page"{% endif %}>Authentication</a></li>
+      <li><a class="govuk-link" href="/apis/luis/guides/examples"{% if luisPage == "examples" %} aria-current="page"{% endif %}>Examples</a></li>
+    </ul>
+    <h2 class="govuk-heading-s">API reference</h2>
+    <ul class="govuk-list">
+      <li><a class="govuk-link" href="/apis/luis/reference"{% if luisPage == "reference" %} aria-current="page"{% endif %}>LUIS API</a></li>
+    </ul>
+    {% for group in [{ name: "Api", slug: "api" }, { name: "Tags", slug: "tags" }] %}
+      <h3 class="govuk-heading-s">{{ "API" if group.slug == "api" else group.name }}</h3>
+      <ul class="govuk-list devhub-luis-operations">
+        <li><a class="govuk-link" href="/apis/luis/reference/{{ group.slug }}"{% if luisPage == group.slug %} aria-current="page"{% endif %}>All {{ group.name }} operations</a></li>
+        {% for item in luisOperations %}
+          {% if group.name in item.operation.tags %}
+            <li class="devhub-luis-operations__link">
+              <a class="govuk-link devhub-api-url" href="/apis/luis/reference/{{ group.slug }}#{{ item.id }}">{{ item.path }}</a>
+              <strong class="devhub-luis-method devhub-luis-method--{{ item.method }}">{{ item.method | upper }}</strong>
+            </li>
+          {% endif %}
+        {% endfor %}
+      </ul>
+    {% endfor %}
+  </nav>
+  <div class="govuk-grid-column-two-thirds">
+    {% block luisContent %}{% endblock %}
+  </div>
+</div>
+{% endblock %}

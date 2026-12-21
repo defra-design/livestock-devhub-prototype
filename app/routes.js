@@ -5,6 +5,7 @@
 
 const govukPrototypeKit = require('govuk-prototype-kit')
 const { randomBytes, scryptSync, timingSafeEqual } = require('node:crypto')
+const luisApi = require('./assets/luis-api.json')
 const router = govukPrototypeKit.requests.setupRouter()
 
 router.get('/getting-started', (req, res) => {
@@ -49,6 +50,13 @@ const apiCatalogue = [
     tags: ['rest-api', 'public-beta', 'waste-tracking', 'receipt-of-waste']
   },
   {
+    name: 'Livestock Unique Identification Service (LUIS) API',
+    href: '/apis/luis',
+    description: 'Allocates unique, official identification numbers for cattle, sheep, and goats in Great Britain.',
+    category: 'livestock',
+    tags: ['rest-api']
+  },
+  {
     name: 'Register an Animal API',
     href: '/apis/register-an-animal',
     description: 'API for registering animals with the Livestock Information Service.',
@@ -89,6 +97,67 @@ router.get('/apis/cla-public-ext', (req, res) => {
 
 router.get('/apis/register-an-animal', (req, res) => {
   res.render('apis/register-an-animal')
+})
+
+function luisSchemaExample(schema) {
+  if (schema.$ref) return luisSchemaExample(luisApi.components.schemas[schema.$ref.split('/').pop()])
+  if (schema.allOf) return Object.assign({}, ...schema.allOf.map(luisSchemaExample))
+  if (schema.properties) {
+    return Object.fromEntries(Object.entries(schema.properties).map(([name, property]) => [name, luisSchemaExample(property)]))
+  }
+  if (schema.type === 'array') return [luisSchemaExample(schema.items)]
+  if (schema.type === 'boolean') return true
+  if (schema.type === 'integer' || schema.type === 'number') return 0
+  return 'string'
+}
+
+const luisOperations = Object.entries(luisApi.paths).flatMap(([path, methods]) =>
+  Object.entries(methods).map(([method, operation]) => ({
+    path,
+    method,
+    operation,
+    id: `${method}-${path.replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '').toLowerCase()}`,
+    exampleBody: operation.requestBody && luisSchemaExample(operation.requestBody.content['application/json'].schema)
+  }))
+)
+
+router.use('/apis/luis', (req, res, next) => {
+  res.locals.luisOperations = luisOperations
+  res.locals.luisVersion = luisApi.info.version
+  next()
+})
+
+router.get('/apis/luis', (req, res) => {
+  res.render('apis/luis', { luisPage: 'overview', luisTitle: 'LUIS Overview' })
+})
+
+const luisGuides = {
+  'getting-started': 'Getting started',
+  authentication: 'Authentication',
+  examples: 'Examples'
+}
+
+router.get('/apis/luis/guides/:guide', (req, res, next) => {
+  const title = luisGuides[req.params.guide]
+  if (!Object.hasOwn(luisGuides, req.params.guide)) return next()
+  res.render('apis/luis-guide', { luisPage: req.params.guide, luisTitle: title })
+})
+
+router.get('/apis/luis/reference', (req, res) => {
+  res.render('apis/luis-reference-overview', { luisPage: 'reference', luisTitle: 'LUIS API', luisApi })
+})
+
+router.get('/apis/luis/reference/:group', (req, res, next) => {
+  const groups = { api: 'Api', tags: 'Tags' }
+  if (!Object.hasOwn(groups, req.params.group)) return next()
+  const group = groups[req.params.group]
+  const operations = luisOperations.filter(item => item.operation.tags.includes(group))
+  res.render('apis/luis-reference', {
+    luisPage: req.params.group,
+    luisTitle: group,
+    operations,
+    schemas: luisApi.components.schemas
+  })
 })
 
 router.get('/apis/digital-waste-tracking-receipt', (req, res) => {
