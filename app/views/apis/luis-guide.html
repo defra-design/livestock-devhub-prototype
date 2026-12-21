@@ -1,0 +1,31 @@
+{% extends "layouts/luis.html" %}
+
+{% block luisContent %}
+  <span class="govuk-caption-l">LUIS API guide</span>
+  <h1 class="govuk-heading-l">{{ luisTitle }}</h1>
+  {% if luisPage == "getting-started" %}
+    <h2 class="govuk-heading-m">What you need</h2>
+    <p class="govuk-body">Before making a request, obtain:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>access to the LUIS API</li>
+      <li>the base URL for your environment</li>
+      <li>a valid JWT</li>
+    </ul>
+    <p class="govuk-body">The published API definition does not include a server URL. Use the environment address supplied during onboarding.</p>
+    <h2 class="govuk-heading-m">Prepare your client</h2>
+    <p class="govuk-body">Send requests over HTTPS and include the JWT as described in <a class="govuk-link" href="/apis/luis/guides/authentication">Authentication</a>.</p>
+    <p class="govuk-body">Choose the order operation that matches the required tag type. Validate request data against the corresponding schema before submitting it.</p>
+    <p class="govuk-body">Review the <a class="govuk-link" href="/apis/luis/reference">API reference</a> for available order types, tag operations and data models.</p>
+  {% elif luisPage == "authentication" %}
+    <p class="govuk-body">Every request requires a JWT in the <code>Authorization</code> request header.</p>
+    <p class="govuk-body">Prefix the token with <code>Bearer</code>:</p>
+    <pre class="govuk-body devhub-code-example"><code>Authorization: Bearer &lt;token&gt;</code></pre>
+    <p class="govuk-body">Do not commit tokens to source control or include them in application logs. Obtain and refresh tokens using the process supplied during onboarding.</p>
+  {% elif luisPage == "examples" %}
+    <h2 class="govuk-heading-m">Retrieve tag history</h2>
+    <pre class="govuk-body devhub-code-example"><code>curl 'https://&lt;base-url&gt;/TagHistory/&lt;search-term&gt;' \
+  --header 'Authorization: Bearer &lt;token&gt;'</code></pre>
+    <p class="govuk-body">Replace the base URL, search term and token with values for your environment.</p>
+    <p class="govuk-body">The <code>searchTerm</code> path parameter is required. See <code>GET /TagHistory/{searchTerm}</code> in the <a class="govuk-link" href="/apis/luis/reference/api#get-taghistory-searchterm">API reference</a> for response details.</p>
+  {% endif %}
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "layouts/main.html" %}
+
+{% set pageName = "Content layout example" %}
+{% set breadcrumbItems = [
+  { text: "Design elements and components", href: "/design/design-elements-and-components.html" },
+  { text: "Content layout" }
+] %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-l">Content layout</h1>
+    <p class="govuk-body">A two-thirds-width content column within the shared service layout.</p>
+    <h2 class="govuk-heading-m">Before you start</h2>
+    <p class="govuk-body">Find the guidance you need before using the APIs.</p>
+    <div class="govuk-inset-text">This is a layout example, not a service journey.</div>
+    <a class="govuk-link" href="/getting-started">View Getting started</a>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "layouts/luis.html" %}
+
+{% set luisTitle = "LUIS reference layout example" %}
+{% set luisPage = "reference" %}
+{% set luisVersion = "2.0.0" %}
+{% set luisOperations = [
+  { path: "/Orders/Conventional", method: "post", id: "post-orders-conventional", operation: { tags: ["Api"] } },
+  { path: "/Tags", method: "get", id: "get-tags", operation: { tags: ["Tags"] } }
+] %}
+{% set breadcrumbItems = [
+  { text: "Design elements and components", href: "/design/design-elements-and-components.html" },
+  { text: "LUIS reference layout" }
+] %}
+
+{% block luisContent %}
+<span class="govuk-caption-l">LUIS API reference</span>
+<h1 class="govuk-heading-l">LUIS reference layout</h1>
+<p class="govuk-body">Version selection and expanded endpoint navigation beside API documentation.</p>
+<section class="devhub-luis-panel" aria-labelledby="example-operations">
+  <h2 class="govuk-heading-m devhub-luis-panel__heading" id="example-operations">Operations</h2>
+  <div class="devhub-luis-panel__content">
+    <ul class="govuk-list">
+      <li class="devhub-luis-operation-row">
+        <strong class="devhub-luis-method devhub-luis-method--get">GET</strong>
+        <a class="govuk-link" href="/apis/luis/reference/tags#get-tags">/Tags</a>
+      </li>
+    </ul>
+  </div>
+</section>
+<p class="govuk-body"><a class="govuk-link" href="/apis/luis/reference">View the full LUIS API reference</a>.</p>
+{% endblock %}

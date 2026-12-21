@@ -1,0 +1,47 @@
+{% extends "layouts/luis.html" %}
+
+{% block luisContent %}
+    <span class="govuk-caption-l">Livestock API</span>
+    <h1 class="govuk-heading-l" id="overview">LUIS Overview</h1>
+    <p class="govuk-body">The Livestock Unique Identification Service (LUIS) allocates unique, official identification numbers for cattle, sheep, and goats in Great Britain, forming the foundation for livestock traceability and enabling quick responses to disease outbreaks.</p>
+    <p class="govuk-body">LUIS is a free digital platform that enforces compliance with government policies and industry standards, ensuring that livestock keepers remain compliant when tagging their animals.</p>
+    <p class="govuk-body">To order new official tags a keeper must be registered as a keeper with APHA and RPA and have a valid CPH. They must also have a valid herd / flock mark for the animals that they keep. Replacement tags can only be ordered for animals that are alive and present on the keepers holding.</p>
+    <p class="govuk-body">LUIS is primarily used by government approved tag manufacturers to register official tag numbers. Tag manufacturers can use LUIS services directly through the UI by arranging access through the LUIS support team at <a class="govuk-link" href="mailto:luis@livestockinformation.org.uk">luis@livestockinformation.org.uk</a> or can integrate their own sales platform through a series of API end points specified in the following pages. A new manufacturer must also have tags approved by the appropriate government agencies who will ensure that these tags are available in LUIS to be ordered.</p>
+    <p class="govuk-body">Currently LUIS offers services to order new official tags, order official replacement tags or to cancel orders that are made in error, or if the tags are lost or damaged before they are registered to an individual animal. Please note that order cancellations are only available through the UI currently.</p>
+    <p class="govuk-body">More information on the rules relating to livestock tagging can be found on the appropriate government websites.</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li><a class="govuk-link" href="https://www.gov.uk/guidance/get-new-or-replacement-official-ear-tags-for-cattle">Get new or replacement official ear tags for cattle</a></li>
+      <li><a class="govuk-link" href="https://www.gov.uk/guidance/tag-sheep-with-ear-tags-pastern-bands-and-boluses">Tag sheep with ear tags, pastern bands and boluses</a></li>
+    </ul>
+
+    <h2 class="govuk-heading-m" id="technical-knowledge-requirements-and-limitations">Technical Knowledge Requirements and Limitations</h2>
+    <p class="govuk-body">The document assumes that the reader has the necessary technical knowledge required to write the software required to use these APIs. It should be read in conjunction with the online Swagger documentation. It is a developer's guide to the service and its functions. It does not provide details on how to implement this within a ETMs application, as each one will be unique and is the responsibility of the ETMs. It describes and specifies the API service interfaces that will be exposed for Ear Tag Manufacturers (ETM's) to integrate their systems with the LUIS application. These APIs are used within the LUIS User Interface (UI). ETMS can use the UI to validate results and see how the APIs perform. The APIs are an optional method of interacting with LUIS and a web application is available for those who choose not to do so.</p>
+
+    <h3 class="govuk-heading-s" id="business-processes">Business Processes</h3>
+    <p class="govuk-body">Developers should be aware that several of the business process that surround tag ordering have been changed since LUIS replaced legacy systems:</p>
+
+    <h4 class="govuk-heading-s" id="mandatory-fields">Mandatory Fields</h4>
+    <p class="govuk-body">More mandatory information is required about the tag order than in the old systems. This includes Tag Colour and red replacement tags that are now ordered seperately.</p>
+
+    <h4 class="govuk-heading-s" id="tag-ids-and-colours">Tag Ids and Colours</h4>
+    <p class="govuk-body">Tag Ids and colours can be obtained using the Manufacturer's Approved Tags API. The tag colours are case sensitive.</p>
+
+    <h4 class="govuk-heading-s" id="unmatched-tags">Unmatched Tags</h4>
+    <p class="govuk-body">There is now the concept of unmatched tags. This occurs when a pair of tags is ordered from 2 separate ETMs. If the primary is ordered first, until the secondary tag is ordered no more primary tags can be ordered. Unmatched tags only relate to a single species and herd/flock. i.e. if a keeper has cattle and sheep , unmatched cattle tags would not prevent an order being placed for sheep tags.</p>
+
+    <h4 class="govuk-heading-s" id="tattoos">Tattoos</h4>
+    <p class="govuk-body">If a keeper orders an EID sheep tag and applies a tattoo as the second identifier, LUIS must record the tattoo to balance the order. A Tattoo has been created as a common generic tag across all manufacturers and must be selected to remove the unmatched tags.</p>
+
+    <h3 class="govuk-heading-s" id="important-changes-to-data">Important Changes to Data</h3>
+    <p class="govuk-body">LUIS will issue new unique references for the following:</p>
+
+    <h4 class="govuk-heading-s" id="manufacturer-id">Manufacturer Id</h4>
+    <p class="govuk-body">New tag reference numbers for all tags. This is known as "Approved_Tag_Id" and is used on all orders placed using the APIs It is hoped that the manufacturer id and the Approved_Tag_Id issued on the test system will be the same as the live system. Manufacturers will need to double check this before moving into production</p>
+
+    <h3 class="govuk-heading-s" id="auditing-and-system-use">Auditing and System Use</h3>
+    <p class="govuk-body">All use of the APIs within LUIS is recorded and a full audit history is kept. Any misuse or attempted misuse of the APIs may result in them being withdrawn from that ETM.</p>
+
+    <h3 class="govuk-heading-s" id="data-protection">Data Protection</h3>
+    <p class="govuk-body">ETMs can only see the full details of their own tags and orders. While it is possible sometimes to see some information about an order when ordering replica tags, the information returned has been redacted to hide the other ETM or tags previously ordered. The APIs below are returning the full data set and are based on the order being solely for that manufacturer.</p>
+
+{% endblock %}

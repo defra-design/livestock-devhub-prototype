@@ -13,7 +13,7 @@
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
     {% if signedInUser %}
-    <h1 class="govuk-heading-xl">My account</h1>
+    <h1 class="govuk-heading-l">My account</h1>
     <p class="govuk-body">You are signed in as <strong>{{ signedInUser }}</strong>.</p>
     <p class="govuk-body">This is a prototype. You are not signed in to a real account.</p>
     <h2 class="govuk-heading-m">Account details</h2>
@@ -36,7 +36,7 @@
       <button class="govuk-button govuk-button--secondary" data-module="govuk-button" type="submit">Sign out</button>
     </form>
     {% else %}
-    <h1 class="govuk-heading-xl">Sign in or create an account</h1>
+    <h1 class="govuk-heading-l">Sign in or create an account</h1>
     <p class="govuk-body-l">Create an account to register your application and request access to Livestock Information APIs.</p>
     <p class="govuk-body">If you already have an account, sign in to manage your applications and API access. This prototype does not connect to the account service.</p>
     <div class="govuk-button-group">
@@ -44,7 +44,7 @@
       <a class="govuk-link" href="/create-account">Create an account</a>
     </div>
 
-    <h2 class="govuk-heading-l">After you create an account</h2>
+    <h2 class="govuk-heading-m">After you create an account</h2>
     <ul class="govuk-list govuk-list--bullet">
       <li>Register and manage your applications</li>
       <li>Request access to sandbox and production APIs</li>

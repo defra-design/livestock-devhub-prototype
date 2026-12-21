@@ -5,6 +5,8 @@
 
 // Add extra styles here
 
+@use "../../../node_modules/govuk-frontend/dist/govuk/base" as govuk;
+
 .app-hero {
   color: #ffffff;
   isolation: isolate;
@@ -137,6 +139,173 @@
   padding: 1rem;
 }
 
+.devhub-sidebar[aria-label="Developer guidance"],
+.devhub-luis-nav {
+  border-right: 0;
+
+  .govuk-heading-s {
+    margin-bottom: govuk.govuk-spacing(2);
+  }
+
+  .govuk-list {
+    margin-bottom: govuk.govuk-spacing(5);
+  }
+
+  .govuk-list > li {
+    margin-bottom: 0;
+  }
+
+  .govuk-list .govuk-link {
+    border-left: 4px solid transparent;
+    display: block;
+    overflow-wrap: anywhere;
+    padding: govuk.govuk-spacing(2) govuk.govuk-spacing(2) govuk.govuk-spacing(2) govuk.govuk-spacing(3);
+    text-decoration: underline;
+  }
+
+  .govuk-link[aria-current="page"] {
+    border-left-color: govuk.govuk-functional-colour("link");
+    font-weight: bold;
+    text-decoration: none;
+  }
+
+  .govuk-list .govuk-link:focus {
+    @include govuk.govuk-focused-text;
+  }
+}
+
+.devhub-luis-nav .govuk-select {
+  max-width: 100%;
+}
+
+.devhub-luis-nav .devhub-luis-operations__link .govuk-link {
+  flex: 1;
+  min-width: 0;
+}
+
+.devhub-luis-nav .devhub-luis-method {
+  padding-top: govuk.govuk-spacing(2);
+}
+
+.devhub-luis-operations__link {
+  align-items: flex-start;
+  display: flex;
+  gap: 0.5rem;
+  justify-content: space-between;
+}
+
+.devhub-luis-method {
+  color: #1d70b8;
+  display: inline-block;
+  flex-shrink: 0;
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+
+.devhub-luis-method--get {
+  color: #005a30;
+}
+
+.devhub-luis-table {
+  border: 1px solid #b1b4b6;
+}
+
+.devhub-luis-table .govuk-table__head {
+  background-color: #f3f2f1;
+}
+
+.devhub-luis-table .govuk-table__header,
+.devhub-luis-table .govuk-table__cell {
+  padding-left: 1rem;
+}
+
+.devhub-luis-panel {
+  border: 1px solid #b1b4b6;
+  margin-bottom: 1.5rem;
+}
+
+.devhub-luis-panel__heading {
+  background-color: #f3f2f1;
+  margin-bottom: 0;
+  padding: 1rem;
+}
+
+.devhub-luis-panel__content {
+  padding: 1rem;
+}
+
+.devhub-luis-panel__content > :last-child {
+  margin-bottom: 0;
+}
+
+.devhub-luis-table .govuk-table__body .govuk-table__header {
+  font-weight: normal;
+}
+
+.devhub-luis-operation-row {
+  align-items: baseline;
+  border-bottom: 1px solid #b1b4b6;
+  display: flex;
+  gap: 0.375rem;
+  padding: 0.75rem;
+}
+
+.devhub-luis-operation-row .govuk-link {
+  font-weight: bold;
+}
+
+.devhub-luis-more {
+  margin-top: 0.75rem;
+}
+
+.devhub-luis-more .govuk-details__text {
+  border-left: 0;
+  padding: 0;
+}
+
+.devhub-luis-request__heading {
+  display: flex;
+  font-family: "GDS Transport", arial, sans-serif;
+  gap: 1rem;
+  justify-content: space-between;
+}
+
+.devhub-luis-request .devhub-luis-panel__content {
+  background-color: #f3f2f1;
+}
+
+.devhub-luis-request__type {
+  background-color: #ffffff;
+  border: 1px solid #b1b4b6;
+  font-weight: bold;
+  padding: 0.75rem;
+}
+
+.devhub-luis-request__code {
+  color: #0b0c0c;
+  font-family: monospace;
+  font-size: 1rem;
+  line-height: 1.5;
+  margin: 0;
+  overflow-x: auto;
+}
+
+.devhub-luis-code-command,
+.devhub-luis-code-option {
+  color: #1d70b8;
+  font-weight: bold;
+}
+
+.devhub-luis-code-string {
+  color: #005a30;
+}
+
+.devhub-luis-request__footer {
+  border-top: 1px solid #b1b4b6;
+  margin: 0;
+  padding: 1rem;
+}
+
 @media (min-width: 40.0526em) {
   .devhub-code-reference-nav {
     max-height: calc(100vh - 2rem);
@@ -152,6 +321,55 @@
     padding-bottom: 1rem;
     position: static;
   }
+}
+
+.devhub-design-contents {
+  display: flex;
+  flex-wrap: wrap;
+  gap: govuk.govuk-spacing(2) govuk.govuk-spacing(4);
+}
+
+.devhub-design-contents > li {
+  margin-bottom: 0;
+}
+
+.devhub-design-preview {
+  border: 1px solid govuk.govuk-functional-colour("border");
+  box-sizing: border-box;
+  height: 560px;
+  width: 100%;
+}
+
+.devhub-design-component {
+  border: 1px solid govuk.govuk-functional-colour("border");
+}
+
+.devhub-design-component__link {
+  border-bottom: 1px solid govuk.govuk-functional-colour("border");
+  margin-bottom: 0;
+  padding: govuk.govuk-spacing(2);
+}
+
+.devhub-design-example,
+.devhub-design-code {
+  padding: govuk.govuk-spacing(4);
+}
+
+.devhub-design-example {
+  overflow-x: auto;
+}
+
+.devhub-design-code {
+  border-top: 1px solid govuk.govuk-functional-colour("border");
+}
+
+.devhub-design-source {
+  background-color: govuk.govuk-colour("black", $variant: "tint-95");
+  font-size: 1rem;
+  line-height: 1.5;
+  margin: 0;
+  overflow-x: auto;
+  padding: govuk.govuk-spacing(4);
 }
 
 .devhub-chat {

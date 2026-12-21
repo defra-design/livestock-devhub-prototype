@@ -1,0 +1,29 @@
+{% extends "layouts/main.html" %}
+
+{% set pageName = "Guidance sidebar layout example" %}
+{% set navCurrent = "overview" %}
+{% set breadcrumbItems = [
+  { text: "Design elements and components", href: "/design/design-elements-and-components.html" },
+  { text: "Guidance sidebar layout" }
+] %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <nav class="govuk-grid-column-one-third devhub-sidebar" aria-label="Developer guidance">
+    <ul class="govuk-list">
+      <li><a class="govuk-link devhub-sidebar__link" href="/design/guidance-layout.html" aria-current="page">Getting started</a></li>
+      <li><a class="govuk-link devhub-sidebar__link" href="/documentation/application-naming">Application naming guidelines</a></li>
+      <li><a class="govuk-link devhub-sidebar__link" href="/documentation/api-statuses">API statuses</a></li>
+      <li><a class="govuk-link devhub-sidebar__link" href="/documentation/api-authentication">Authorisation</a></li>
+    </ul>
+  </nav>
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-l">Getting started</h1>
+    <p class="govuk-body">A one-third navigation column beside two-thirds-width guidance.</p>
+    <h2 class="govuk-heading-m">1. Before you start</h2>
+    <p class="govuk-body">Find out which <a class="govuk-link" href="/apis">APIs are available on the Developer Hub</a>.</p>
+    <h2 class="govuk-heading-m">2. Register for a developer account</h2>
+    <p class="govuk-body"><a class="govuk-link" href="/getting-started">View the full Getting started page</a>.</p>
+  </div>
+</div>
+{% endblock %}

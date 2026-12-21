@@ -1,0 +1,124 @@
+{% extends "layouts/luis.html" %}
+
+{% block luisContent %}
+  <span class="govuk-caption-l">API reference</span>
+  <h1 class="govuk-heading-l">{{ luisApi.info.title }} ({{ luisApi.info.version }})</h1>
+  <p class="govuk-body">{{ luisApi.info.description }}</p>
+  <h2 class="govuk-heading-m">Metadata</h2>
+  <table class="govuk-table devhub-luis-table">
+    <thead class="govuk-table__head">
+      <tr class="govuk-table__row">
+        <th class="govuk-table__header" scope="col">Key</th>
+        <th class="govuk-table__header" scope="col">Value</th>
+      </tr>
+    </thead>
+    <tbody class="govuk-table__body">
+      <tr class="govuk-table__row"><th class="govuk-table__header" scope="row">category</th><td class="govuk-table__cell">{{ luisApi.info["x-metadata"].category }}</td></tr>
+      <tr class="govuk-table__row"><th class="govuk-table__header" scope="row">tags</th><td class="govuk-table__cell">{{ luisApi.info["x-metadata"].tags | join(", ") }}</td></tr>
+    </tbody>
+  </table>
+
+  <section class="devhub-luis-panel" aria-labelledby="download-heading">
+    <h2 class="govuk-heading-m devhub-luis-panel__heading" id="download-heading">Download OpenAPI description</h2>
+    <div class="devhub-luis-panel__content">
+      <table class="govuk-table">
+        <thead class="govuk-visually-hidden"><tr><th scope="col">File</th><th scope="col">Download</th></tr></thead>
+        <tbody class="govuk-table__body">
+          <tr class="govuk-table__row">
+            <th class="govuk-table__header" scope="row"><a class="govuk-link" href="/public/luis-api.json">luis-api.json</a></th>
+            <td class="govuk-table__cell govuk-table__cell--numeric"><a class="govuk-link" href="/public/luis-api.json" download>Download<span class="govuk-visually-hidden"> luis-api.json</span></a></td>
+          </tr>
+          <tr class="govuk-table__row">
+            <th class="govuk-table__header" scope="row"><a class="govuk-link" href="/public/luis-api.yaml">luis-api.yaml</a></th>
+            <td class="govuk-table__cell govuk-table__cell--numeric"><a class="govuk-link" href="/public/luis-api.yaml" download>Download<span class="govuk-visually-hidden"> luis-api.yaml</span></a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="devhub-luis-panel" aria-labelledby="languages-heading">
+    <h2 class="govuk-heading-m devhub-luis-panel__heading" id="languages-heading">Languages</h2>
+    <div class="devhub-luis-panel__content">
+      <p class="govuk-body">Example request for <a class="govuk-link" href="/apis/luis/reference/tags#get-tags">GET /Tags</a>. Replace the base URL and token with values for your environment.</p>
+      <div class="govuk-tabs" data-module="govuk-tabs">
+        <h3 class="govuk-tabs__title">Languages</h3>
+        <ul class="govuk-tabs__list">
+          {% for language in ["curl", "JavaScript", "Node.js", "Python", "Java", "C#", "PHP"] %}
+            <li class="govuk-tabs__list-item{% if loop.first %} govuk-tabs__list-item--selected{% endif %}">
+              <a class="govuk-tabs__tab" href="#language-{{ loop.index }}">{{ language }}</a>
+            </li>
+          {% endfor %}
+        </ul>
+        <div class="govuk-tabs__panel" id="language-1">
+          <h3 class="govuk-heading-s">curl</h3>
+          <pre class="govuk-body devhub-code-example"><code>curl 'https://&lt;base-url&gt;/Tags?StartTag=string&amp;EndTag=string' \
+  -H 'Authorization: Bearer &lt;token&gt;'</code></pre>
+        </div>
+        <div class="govuk-tabs__panel govuk-tabs__panel--hidden" id="language-2">
+          <h3 class="govuk-heading-s">JavaScript</h3>
+          <pre class="govuk-body devhub-code-example"><code>const response = await fetch('https://&lt;base-url&gt;/Tags?StartTag=string&amp;EndTag=string', {
+  headers: { Authorization: 'Bearer &lt;token&gt;' }
+});
+console.log(await response.json());</code></pre>
+        </div>
+        <div class="govuk-tabs__panel govuk-tabs__panel--hidden" id="language-3">
+          <h3 class="govuk-heading-s">Node.js</h3>
+          <pre class="govuk-body devhub-code-example"><code>const response = await fetch('https://&lt;base-url&gt;/Tags?StartTag=string&amp;EndTag=string', {
+  headers: { Authorization: 'Bearer &lt;token&gt;' }
+});
+console.log(await response.json());</code></pre>
+        </div>
+        <div class="govuk-tabs__panel govuk-tabs__panel--hidden" id="language-4">
+          <h3 class="govuk-heading-s">Python</h3>
+          <pre class="govuk-body devhub-code-example"><code>import requests
+
+response = requests.get(
+    'https://&lt;base-url&gt;/Tags',
+    params={'StartTag': 'string', 'EndTag': 'string'},
+    headers={'Authorization': 'Bearer &lt;token&gt;'}
+)
+print(response.json())</code></pre>
+        </div>
+        <div class="govuk-tabs__panel govuk-tabs__panel--hidden" id="language-5">
+          <h3 class="govuk-heading-s">Java</h3>
+          <pre class="govuk-body devhub-code-example"><code>var client = java.net.http.HttpClient.newHttpClient();
+var request = java.net.http.HttpRequest.newBuilder()
+    .uri(java.net.URI.create("https://&lt;base-url&gt;/Tags?StartTag=string&amp;EndTag=string"))
+    .header("Authorization", "Bearer &lt;token&gt;")
+    .GET().build();
+var response = client.send(request, java.net.http.HttpResponse.BodyHandlers.ofString());
+System.out.println(response.body());</code></pre>
+        </div>
+        <div class="govuk-tabs__panel govuk-tabs__panel--hidden" id="language-6">
+          <h3 class="govuk-heading-s">C#</h3>
+          <pre class="govuk-body devhub-code-example"><code>using var client = new System.Net.Http.HttpClient();
+client.DefaultRequestHeaders.Add("Authorization", "Bearer &lt;token&gt;");
+var response = await client.GetStringAsync(
+    "https://&lt;base-url&gt;/Tags?StartTag=string&amp;EndTag=string");
+System.Console.WriteLine(response);</code></pre>
+        </div>
+        <div class="govuk-tabs__panel govuk-tabs__panel--hidden" id="language-7">
+          <h3 class="govuk-heading-s">PHP</h3>
+          <pre class="govuk-body devhub-code-example"><code>$curl = curl_init('https://&lt;base-url&gt;/Tags?StartTag=string&amp;EndTag=string');
+curl_setopt($curl, CURLOPT_HTTPHEADER, ['Authorization: Bearer &lt;token&gt;']);
+curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
+$response = curl_exec($curl);
+if ($response === false) {
+    throw new RuntimeException(curl_error($curl));
+}
+curl_close($curl);
+echo $response;</code></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="devhub-luis-panel" aria-labelledby="servers-heading">
+    <h2 class="govuk-heading-m devhub-luis-panel__heading" id="servers-heading">Servers</h2>
+    <div class="devhub-luis-panel__content">
+      <h3 class="govuk-heading-s">Mock server</h3>
+      <p class="govuk-body devhub-api-url">http://127.0.0.1:4000/_mock/apis/external/luis/luis-api</p>
+      <p class="govuk-body-s">Provided by the source documentation server. This prototype does not send API requests.</p>
+    </div>
+  </section>
+{% endblock %}
