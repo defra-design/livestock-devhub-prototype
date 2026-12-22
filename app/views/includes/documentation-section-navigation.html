@@ -1,0 +1,20 @@
+<script>
+  const sectionLinks = Array.from(document.querySelectorAll('.devhub-documentation-nav a[href^="#"]'))
+
+  function updateSelectedSection () {
+    const selected = sectionLinks.find(function (link) {
+      return link.hash === window.location.hash
+    }) || sectionLinks[0]
+
+    sectionLinks.forEach(function (link) {
+      if (link === selected) {
+        link.setAttribute('aria-current', 'location')
+      } else {
+        link.removeAttribute('aria-current')
+      }
+    })
+  }
+
+  window.addEventListener('hashchange', updateSelectedSection)
+  updateSelectedSection()
+</script>

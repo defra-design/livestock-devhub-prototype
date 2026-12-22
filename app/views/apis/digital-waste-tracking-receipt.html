@@ -10,9 +10,9 @@
 
 {% block content %}
 <div class="govuk-grid-row">
-  <nav class="govuk-grid-column-one-third devhub-sidebar" aria-label="API page sections">
+  <nav class="govuk-grid-column-one-third devhub-sidebar devhub-documentation-nav" aria-label="API page sections">
     <ul class="govuk-list">
-      <li><a class="govuk-link devhub-sidebar__link" href="#overview">Overview</a></li>
+      <li><a class="govuk-link devhub-sidebar__link" href="#overview" aria-current="location">Overview</a></li>
       <li><a class="govuk-link devhub-sidebar__link" href="#openapi">OpenAPI</a></li>
       <li><a class="govuk-link devhub-sidebar__link" href="#authentication">Authentication</a></li>
       <li><a class="govuk-link devhub-sidebar__link" href="#environments">Environments</a></li>
@@ -93,4 +93,8 @@
     </ul>
   </div>
 </div>
+{% endblock %}
+
+{% block pageScripts %}
+  {% include "includes/documentation-section-navigation.html" %}
 {% endblock %}
