@@ -140,6 +140,7 @@
 }
 
 .devhub-sidebar[aria-label="Developer guidance"],
+.devhub-documentation-nav,
 .devhub-luis-nav {
   border-right: 0;
 
@@ -163,7 +164,8 @@
     text-decoration: underline;
   }
 
-  .govuk-link[aria-current="page"] {
+  .govuk-link[aria-current="page"],
+  .govuk-link[aria-current="location"] {
     border-left-color: govuk.govuk-functional-colour("link");
     font-weight: bold;
     text-decoration: none;
@@ -171,6 +173,19 @@
 
   .govuk-list .govuk-link:focus {
     @include govuk.govuk-focused-text;
+  }
+}
+
+.devhub-sidebar.devhub-documentation-nav .govuk-list .govuk-link,
+.devhub-sidebar[aria-label="Developer guidance"] .govuk-list .govuk-link {
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+
+  &:focus {
+    text-decoration: none;
   }
 }
 
@@ -268,6 +283,7 @@
   font-family: "GDS Transport", arial, sans-serif;
   gap: 1rem;
   justify-content: space-between;
+  background-color: #ffffff;
 }
 
 .devhub-luis-request .devhub-luis-panel__content {

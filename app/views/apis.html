@@ -24,7 +24,7 @@
         hint: { text: "Search the API name and description" }
       }) }}
       <h2 class="govuk-heading-s">Filter APIs</h2>
-      <details class="govuk-details devhub-topic-filter" {% if categories.length %}open{% endif %}>
+      <details class="govuk-details" {% if categories.length %}open{% endif %}>
         <summary class="govuk-details__summary">
           <span class="govuk-details__summary-text">Categories</span>
         </summary>
@@ -38,7 +38,7 @@
           }) }}
         </div>
       </details>
-      <details class="govuk-details devhub-topic-filter" {% if tags.length %}open{% endif %}>
+      <details class="govuk-details" {% if tags.length %}open{% endif %}>
         <summary class="govuk-details__summary">
           <span class="govuk-details__summary-text">Tags</span>
         </summary>
